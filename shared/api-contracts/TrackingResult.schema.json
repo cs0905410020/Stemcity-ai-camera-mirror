@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "Landmark": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        },
+        "visibility": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visibility"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Landmark",
+      "type": "object"
+    },
+    "ModelStatus": {
+      "properties": {
+        "state": {
+          "default": "idle",
+          "enum": [
+            "idle",
+            "ready",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "title": "ModelStatus",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "type": {
+      "const": "tracking",
+      "default": "tracking",
+      "title": "Type",
+      "type": "string"
+    },
+    "frame_id": {
+      "title": "Frame Id",
+      "type": "integer"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "number"
+    },
+    "processing_ms": {
+      "title": "Processing Ms",
+      "type": "number"
+    },
+    "face": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Landmark"
+      },
+      "title": "Face",
+      "type": "array"
+    },
+    "pose": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Landmark"
+      },
+      "title": "Pose",
+      "type": "array"
+    },
+    "face_confidence": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Face Confidence"
+    },
+    "pose_confidence": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pose Confidence"
+    },
+    "head_orientation": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Head Orientation"
+    },
+    "models": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ModelStatus"
+      },
+      "title": "Models",
+      "type": "object"
+    }
+  },
+  "required": [
+    "frame_id",
+    "timestamp",
+    "processing_ms",
+    "models"
+  ],
+  "title": "TrackingResult",
+  "type": "object"
+}

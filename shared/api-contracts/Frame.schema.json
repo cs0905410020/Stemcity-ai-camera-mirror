@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "frame",
+      "title": "Type",
+      "type": "string"
+    },
+    "frame_id": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Frame Id",
+      "type": "integer"
+    },
+    "timestamp": {
+      "maximum": 9000000000000,
+      "minimum": 0,
+      "title": "Timestamp",
+      "type": "number"
+    },
+    "image": {
+      "maxLength": 400000,
+      "minLength": 4,
+      "title": "Image",
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "frame_id",
+    "timestamp",
+    "image"
+  ],
+  "title": "Frame",
+  "type": "object"
+}
