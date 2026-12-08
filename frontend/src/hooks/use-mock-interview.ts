@@ -1,0 +1,16 @@
+'use client';
+import {useRef,useState,useEffect} from 'react';
+import {useAssistantStore} from '@/stores/assistant';
+import {api} from '@/services/api';
+import {usePresentationStore} from '@/stores/presentation';
+export interface InterviewView {id:string;index:number;status:string;settings:{category:string;role:string;experience:string;industry:string;difficulty:string;questions:number;use_llm?:boolean};question:{text:string;star_relevant:boolean;follow_up:boolean}|null;questions:unknown[];answers:{index:number;question:string;response_text:string;response_duration:number;feedback:{method:string;suggestions:string[];sample_structure:string;star_cues:string[];star_relevant:boolean};skipped:boolean}[];provider:string;limitation:string}
+export function useMockInterview(){
+  const [busy,setBusy]=useState(false),started=useRef(0),request=useRef<AbortController|null>(null);const interview=()=>usePresentationStore.getState().interview;
+  const run=async<T,>(task:(signal:AbortSignal)=>Promise<T>)=>{request.current?.abort();const controller=new AbortController();request.current=controller;setBusy(true);try{return await task(controller.signal);}finally{if(request.current===controller)setBusy(false);}};
+  const start=async(settings:InterviewView['settings'])=>run(async(signal)=>{const state=usePresentationStore.getState();if(['running','paused','preparing'].includes(state.status))throw new Error('End the current practice before generating a new interview.');const value=await api<InterviewView>('/presentation/interview/start',{method:'POST',body:JSON.stringify({...settings,allow_external:!useAssistantStore.getState().settings.local_only&&useAssistantStore.getState().settings.external_processing_consent&&useAssistantStore.getState().settings.llm_provider==='external'}),signal});started.current=performance.now();usePresentationStore.getState().update({interview:value,tab:'Mock Interview',settings:{...usePresentationStore.getState().settings,category:'Job Interview',exercise:'Interview gaze'}});return value;});
+  const answer=async(text:string,skipped=false)=>run(async(signal)=>{const current=interview();if(!current?.question)throw new Error('No active interview question.');const response=await api<{interview:InterviewView}>('/presentation/interview/answer',{method:'POST',signal,body:JSON.stringify({session_id:current.id,question_index:current.index,text,duration:Math.min(3600,(performance.now()-started.current)/1000),skipped})});usePresentationStore.getState().update({interview:response.interview});return response.interview;});
+  const next=async()=>run(async(signal)=>{const current=interview();if(!current)throw new Error('Start an interview first.');const value=await api<InterviewView>('/presentation/interview/next-question',{method:'POST',signal,body:JSON.stringify({session_id:current.id})});started.current=performance.now();usePresentationStore.getState().update({interview:value});return value;});
+  const end=async()=>run(async(signal)=>{const current=interview();if(!current)throw new Error('No active interview.');const value=await api<InterviewView>('/presentation/interview/end',{method:'POST',signal,body:JSON.stringify({session_id:current.id})});usePresentationStore.getState().update({interview:value});return value;});
+  useEffect(()=>()=>request.current?.abort(),[]);
+  return {busy,start,answer,next,end};
+}

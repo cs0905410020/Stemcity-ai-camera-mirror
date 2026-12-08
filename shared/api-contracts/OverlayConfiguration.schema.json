@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "Offset": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "default": 0,
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 0,
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "title": "Offset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "hairstyles",
+        "grooming",
+        "eyewear",
+        "accessories"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "item_id": {
+      "exclusiveMinimum": 0,
+      "title": "Item Id",
+      "type": "integer"
+    },
+    "color": {
+      "default": "#30231d",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Color",
+      "type": "string"
+    },
+    "lens_color": {
+      "default": "#84a7bd",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Lens Color",
+      "type": "string"
+    },
+    "lens_opacity": {
+      "default": 0.15,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Lens Opacity",
+      "type": "number"
+    },
+    "width": {
+      "default": 1,
+      "maximum": 1.8,
+      "minimum": 0.5,
+      "title": "Width",
+      "type": "number"
+    },
+    "height": {
+      "default": 1,
+      "maximum": 1.8,
+      "minimum": 0.5,
+      "title": "Height",
+      "type": "number"
+    },
+    "offset": {
+      "$ref": "#/$defs/Offset"
+    },
+    "rotation": {
+      "default": 0,
+      "maximum": 45,
+      "minimum": -45,
+      "title": "Rotation",
+      "type": "number"
+    },
+    "visible": {
+      "default": true,
+      "title": "Visible",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "kind",
+    "item_id"
+  ],
+  "title": "OverlayConfiguration",
+  "type": "object"
+}

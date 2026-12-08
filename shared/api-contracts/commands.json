@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "commands": [
+    {"intent":"ai_tryon","required":["operation"],"optional":["category","color"],"phrases":["Show realistic preview","Generate an AI try-on","Cancel generation","Return to live mirror"]},
+    {
+      "intent": "apply_clothing",
+      "required": [],
+      "optional": [
+        "category",
+        "color",
+        "pattern",
+        "direction"
+      ],
+      "phrases": [
+        "Show me a black blazer",
+        "Try a white shirt",
+        "Try another jacket"
+      ]
+    },
+    {
+      "intent": "update_clothing_color",
+      "required": [
+        "color"
+      ],
+      "optional": [],
+      "phrases": [
+        "Change the shirt to blue",
+        "Shirt ka colour blue karo"
+      ]
+    },
+    {
+      "intent": "update_clothing_pattern",
+      "required": [
+        "pattern"
+      ],
+      "optional": [],
+      "phrases": [
+        "Show striped shirts"
+      ]
+    },
+    {
+      "intent": "apply_hairstyle",
+      "required": [],
+      "optional": [
+        "name",
+        "color",
+        "direction"
+      ],
+      "phrases": [
+        "Try short hair",
+        "Dusra hairstyle dikhao"
+      ]
+    },
+    {
+      "intent": "apply_grooming",
+      "required": [
+        "slot"
+      ],
+      "optional": [
+        "name",
+        "color",
+        "direction"
+      ],
+      "phrases": [
+        "Show me a French beard"
+      ]
+    },
+    {
+      "intent": "apply_eyewear",
+      "required": [],
+      "optional": [
+        "name",
+        "color",
+        "direction"
+      ],
+      "phrases": [
+        "Show round glasses",
+        "Try black sunglasses"
+      ]
+    },
+    {
+      "intent": "apply_accessory",
+      "required": [],
+      "optional": [
+        "name",
+        "color",
+        "direction"
+      ],
+      "phrases": [
+        "Add a black tie",
+        "Show another accessory"
+      ]
+    },
+    {
+      "intent": "adjust_overlay",
+      "required": [
+        "slot"
+      ],
+      "optional": [
+        "width",
+        "color",
+        "reset",
+        "darker"
+      ],
+      "phrases": [
+        "Make the shirt wider",
+        "Change my hair color to brown",
+        "Reset my hairstyle"
+      ]
+    },
+    {
+      "intent": "remove_item",
+      "required": [
+        "slot"
+      ],
+      "optional": [],
+      "phrases": [
+        "Remove my glasses",
+        "Chashma hatao",
+        "Remove it"
+      ]
+    },
+    {
+      "intent": "capture_look",
+      "required": [],
+      "optional": [],
+      "phrases": [
+        "Capture this look"
+      ]
+    },
+    {
+      "intent": "save_look",
+      "required": [],
+      "optional": [],
+      "phrases": [
+        "Save this outfit",
+        "Is look ko save karo"
+      ]
+    },
+    {
+      "intent": "restore_look",
+      "required": [],
+      "optional": [
+        "index",
+        "direction"
+      ],
+      "phrases": [
+        "Apply the first outfit",
+        "Show my previous outfit"
+      ]
+    },
+    {
+      "intent": "compare_looks",
+      "required": [],
+      "optional": [
+        "mode",
+        "swap",
+        "favorites"
+      ],
+      "phrases": [
+        "Compare these two outfits",
+        "Dono outfits compare karo",
+        "Show before and after",
+        "Swap comparison sides",
+        "Show my favorite outfits"
+      ]
+    },
+    {
+      "intent": "recommend_outfit",
+      "required": [],
+      "optional": [
+        "occasion",
+        "question",
+        "alternate"
+      ],
+      "phrases": [
+        "Suggest an outfit for an interview",
+        "Which outfit looks more formal?",
+        "Suggest matching glasses"
+      ]
+    },
+    {
+      "intent": "navigate",
+      "required": [
+        "mode"
+      ],
+      "optional": [],
+      "phrases": [
+        "Open grooming",
+        "Open comparison"
+      ]
+    },
+    {
+      "intent": "toggle_camera",
+      "required": [
+        "enabled"
+      ],
+      "optional": [],
+      "phrases": [
+        "Start the camera",
+        "Camera band karo"
+      ]
+    },
+    {
+      "intent": "toggle_fullscreen",
+      "required": [
+        "enabled"
+      ],
+      "optional": [],
+      "phrases": [
+        "Enter fullscreen",
+        "Exit fullscreen"
+      ]
+    },
+    {
+      "intent": "toggle_controls",
+      "required": [
+        "enabled"
+      ],
+      "optional": [],
+      "phrases": [
+        "Hide controls",
+        "Show controls"
+      ]
+    },
+    {
+      "intent": "clear_look",
+      "required": [],
+      "optional": [
+        "slot"
+      ],
+      "phrases": [
+        "Reset my look",
+        "Clear all accessories"
+      ]
+    },
+    {
+      "intent": "assistant_control",
+      "required": [
+        "operation"
+      ],
+      "optional": [],
+      "phrases": [
+        "Stop speaking",
+        "Mute the microphone",
+        "Repeat response",
+        "End conversation",
+        "Clear conversation"
+      ]
+    },
+    {
+      "intent": "practice_control",
+      "required": [
+        "operation"
+      ],
+      "optional": [
+        "practice",
+        "duration",
+        "metric"
+      ],
+      "phrases": [
+        "Start eye contact practice",
+        "Pause practice",
+        "Show my presentation report",
+        "How fast am I speaking",
+        "Show my filler words",
+        "Show my practice history",
+        "Suggest my next exercise"
+      ]
+    },
+    {
+      "intent": "interview_control",
+      "required": [
+        "operation"
+      ],
+      "optional": [],
+      "phrases": [
+        "Start mock interview",
+        "Give me an interview question",
+        "Ask the next question"
+      ]
+    },
+    {
+      "intent": "teleprompter_control",
+      "required": [
+        "operation"
+      ],
+      "optional": [],
+      "phrases": [
+        "Open the teleprompter",
+        "Scroll the script",
+        "Slow down the script"
+      ]
+    }
+  ],
+  "translations": {
+    "realistic preview dikhao":"show realistic preview",
+    "ai try on banao":"generate an ai try-on",
+    "generation band karo":"cancel generation",
+    "live mirror par wapas jao":"return to live mirror",
+    "asli appearance dikhao":"show original appearance",
+    "यथार्थ पूर्वावलोकन दिखाओ":"show realistic preview",
+    "एआई ट्राय ऑन बनाओ":"generate an ai try-on",
+    "जनरेशन रद्द करो":"cancel generation",
+    "लाइव मिरर पर वापस जाओ":"return to live mirror",
+    "mujhe": "show",
+    "dikhao": "show",
+    "dusra": "another",
+    "doosra": "another",
+    "chashma": "glasses",
+    "hatao": "remove",
+    "karo": "",
+    "ka": "",
+    "ko": "",
+    "is": "this",
+    "dono": "two",
+    "ke liye": "for",
+    "band": "stop",
+    "chalu": "start",
+    "rang": "color",
+    "colour": "color",
+    "safed": "white",
+    "kala": "black",
+    "kaala": "black",
+    "neela": "blue",
+    "laal": "red",
+    "मुझे": "show",
+    "दिखाओ": "show",
+    "दूसरा": "another",
+    "चश्मा": "glasses",
+    "हटाओ": "remove",
+    "करो": "",
+    "का": "",
+    "को": "",
+    "यह": "this",
+    "इस": "this",
+    "दोनों": "two",
+    "के लिए": "for",
+    "बंद": "stop",
+    "चालू": "start",
+    "रंग": "color",
+    "काला": "black",
+    "सफेद": "white",
+    "नीला": "blue",
+    "लाल": "red",
+    "शर्ट": "shirt",
+    "ब्लेज़र": "blazer",
+    "ब्लेजर": "blazer",
+    "कैमरा": "camera",
+    "हेयरस्टाइल": "hairstyle",
+    "लुक": "look",
+    "सेव": "save",
+    "तुलना": "compare",
+    "इंटरव्यू": "interview",
+    "सुझाओ": "suggest",
+    "practice shuru karo": "start practice",
+    "practice roko": "pause practice",
+    "practice jaari rakho": "resume practice",
+    "practice band karo": "stop practice",
+    "presentation shuru karo": "start presentation practice",
+    "eye contact practice shuru karo": "start eye contact practice",
+    "agla sawal": "next question",
+    "agla sawaal": "next question",
+    "sawal do": "give interview question",
+    "script aage karo": "scroll script",
+    "script dheere karo": "slow down script",
+    "report dikhao": "show presentation report",
+    "history dikhao": "show practice history",
+    "अभ्यास शुरू करो": "start practice",
+    "अभ्यास रोको": "pause practice",
+    "अभ्यास जारी रखो": "resume practice",
+    "अभ्यास बंद करो": "stop practice",
+    "अगला सवाल": "next question",
+    "स्क्रिप्ट आगे करो": "scroll script",
+    "रिपोर्ट दिखाओ": "show presentation report",
+    "प्रेजेंटेशन शुरू करो": "start presentation practice",
+    "साक्षात्कार शुरू करो": "start mock interview",
+    "प्रस्तुति अभ्यास शुरू करो": "start presentation practice",
+    "मॉक इंटरव्यू शुरू करो": "start mock interview",
+    "अगला प्रश्न पूछो": "next question",
+    "पाँच मिनट की प्रस्तुति शुरू करो": "start five-minute presentation",
+    "पांच मिनट की प्रस्तुति शुरू करो": "start five-minute presentation",
+    "मेरी बोलने की गति बताओ": "how fast am i speaking",
+    "टेलीप्रॉम्प्टर खोलो": "open teleprompter",
+    "स्क्रिप्ट आगे बढ़ाओ": "scroll script",
+    "स्क्रिप्ट धीमी करो": "slow down script",
+    "अभ्यास इतिहास दिखाओ": "show practice history",
+    "अगला अभ्यास सुझाओ": "suggest my next exercise",
+    "paanch minute presentation shuru karo": "start five-minute presentation",
+    "abhyas shuru karo": "start practice",
+    "abhyas roko": "pause practice",
+    "abhyas jaari rakho": "resume practice",
+    "meri report dikhao": "show presentation report",
+    "agla abhyas suggest karo": "suggest my next exercise"
+  },
+  "colors": [
+    "Navy Blue",
+    "White",
+    "Black",
+    "Blue",
+    "Red",
+    "Grey",
+    "Green",
+    "Beige",
+    "Brown",
+    "Blonde",
+    "Burgundy",
+    "Auburn"
+  ],
+  "patterns": {
+    "striped": "Stripes",
+    "stripes": "Stripes",
+    "checks": "Checks",
+    "checked": "Checks",
+    "dotted": "Dotted",
+    "printed": "Printed",
+    "solid": "Solid"
+  },
+  "occasions": [
+    "Casual",
+    "Office",
+    "Business meeting",
+    "Interview",
+    "Presentation",
+    "Party",
+    "Wedding",
+    "Formal event",
+    "Everyday wear"
+  ]
+}

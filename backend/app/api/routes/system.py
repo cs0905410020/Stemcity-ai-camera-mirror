@@ -4,8 +4,15 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.database.base import get_db
 from app.repositories.settings import read_settings, save_settings
+from app.services.metrics import ProcessMetrics
 
 router = APIRouter(prefix="/api/v1")
+metrics = ProcessMetrics()
+
+
+@router.get('/system/metrics')
+def system_metrics():
+    return metrics.sample()
 
 
 class Health(BaseModel):
@@ -27,10 +34,11 @@ def health():
 
 @router.get("/system/status")
 def system_status():
-    return {"processing": "local CPU", "frame_storage": False, "models": {
+    return {"processing": "local inference", "configured_delegate":settings.model_delegate,"frame_storage": False, "models": {
         "face": {"installed": (settings.model_dir / "face_landmarker.task").is_file()},
         "pose": {"installed": (settings.model_dir / "pose_landmarker_lite.task").is_file()}},
-        "implemented_phases": [1, 2, 3]}
+        "implemented_phases": [1, 2, 3, 4, 5, 6, 7],
+        "phase8_status":"partial: enhanced preview and AI provider infrastructure; real-model generation requires configured compatible compute"}
 
 
 @router.get("/settings", response_model=MirrorPreferences)

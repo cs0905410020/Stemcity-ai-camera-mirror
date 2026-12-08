@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import anyio
 from concurrent.futures import ThreadPoolExecutor
 from fastapi import WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
@@ -63,7 +64,7 @@ async def tracking_socket(websocket: WebSocket):
         done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
         for task in done:
             task.result()
-    except WebSocketDisconnect:
+    except (WebSocketDisconnect, asyncio.CancelledError):
         pass
     except Exception:
         logger.exception("Tracking connection failed")
@@ -72,10 +73,14 @@ async def tracking_socket(websocket: WebSocket):
         except RuntimeError:
             pass
     finally:
-        for task in tasks:
-            task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
-        # Same executor serializes close after any in-flight inference finishes.
-        await loop.run_in_executor(executor, service.close)
-        executor.shutdown(wait=False)
-        websocket.app.state.clients -= 1
+        # ASGI cancellation must not interrupt model cleanup or leak client slots.
+        with anyio.CancelScope(shield=True):
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            try:
+                # Same executor serializes close after in-flight inference.
+                await loop.run_in_executor(executor, service.close)
+            finally:
+                executor.shutdown(wait=False)
+                websocket.app.state.clients -= 1

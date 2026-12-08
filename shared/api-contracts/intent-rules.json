@@ -1,0 +1,363 @@
+[
+  {"pattern":"cancel.*generation","intent":"ai_tryon","parameters":{"operation":"cancel"}},
+  {"pattern":"(return|change|switch).*(live mirror|live preview)","intent":"ai_tryon","parameters":{"operation":"live"}},
+  {"pattern":"(enhanced preview|enhanced live)","intent":"ai_tryon","parameters":{"operation":"enhanced"}},
+  {"pattern":"show.*original appearance","intent":"ai_tryon","parameters":{"operation":"original"}},
+  {"pattern":"compare.*ai.*outfits","intent":"ai_tryon","parameters":{"operation":"compare"}},
+  {"pattern":"download.*(this look|ai|preview)","intent":"ai_tryon","parameters":{"operation":"download"}},
+  {"pattern":"generate.*another.*preview","intent":"ai_tryon","parameters":{"operation":"regenerate"}},
+  {"pattern":"realistic|generate.*ai.*try.?on|try.*(shirt|blazer|jacket).*using ai","intent":"ai_tryon","parameters":{"operation":"generate"},"derive":"ai-clothing"},
+  {
+    "pattern": "(start|begin).*(mock interview|interview practice)",
+    "intent": "interview_control",
+    "parameters": {
+      "operation": "start"
+    }
+  },
+  {
+    "pattern": "next.*question|अगला सवाल",
+    "intent": "interview_control",
+    "parameters": {
+      "operation": "next"
+    }
+  },
+  {
+    "pattern": "(give|ask).*interview question",
+    "intent": "interview_control",
+    "parameters": {
+      "operation": "question"
+    }
+  },
+  {
+    "pattern": "open.*teleprompter",
+    "intent": "teleprompter_control",
+    "parameters": {
+      "operation": "open"
+    }
+  },
+  {
+    "pattern": "slow.*(script|teleprompter)",
+    "intent": "teleprompter_control",
+    "parameters": {
+      "operation": "slower"
+    }
+  },
+  {
+    "pattern": "scroll.*script",
+    "intent": "teleprompter_control",
+    "parameters": {
+      "operation": "scroll"
+    }
+  },
+  {
+    "pattern": "(pause|resume|stop|end).*practice",
+    "intent": "practice_control",
+    "parameters": {},
+    "derive": "practice"
+  },
+  {
+    "pattern": "(start|begin).*(eye contact|presentation|public speaking|practice)|five.minute.*presentation",
+    "intent": "practice_control",
+    "parameters": {},
+    "derive": "practice"
+  },
+  {
+    "pattern": "show.*presentation report",
+    "intent": "practice_control",
+    "parameters": {
+      "operation": "report"
+    }
+  },
+  {
+    "pattern": "how fast.*speaking|speaking pace",
+    "intent": "practice_control",
+    "parameters": {
+      "operation": "pace"
+    }
+  },
+  {
+    "pattern": "show.*filler",
+    "intent": "practice_control",
+    "parameters": {
+      "operation": "fillers"
+    }
+  },
+  {
+    "pattern": "show.*practice history",
+    "intent": "practice_control",
+    "parameters": {
+      "operation": "history"
+    }
+  },
+  {
+    "pattern": "suggest.*next.*exercise",
+    "intent": "practice_control",
+    "parameters": {
+      "operation": "plan"
+    }
+  },
+  {
+    "pattern": "stop (speaking|talking)|be quiet",
+    "intent": "assistant_control",
+    "parameters": {
+      "operation": "stop"
+    }
+  },
+  {
+    "pattern": "mute.*(microphone|mic)",
+    "intent": "assistant_control",
+    "parameters": {
+      "operation": "mute"
+    }
+  },
+  {
+    "pattern": "repeat.*(response|that)|say.*again",
+    "intent": "assistant_control",
+    "parameters": {
+      "operation": "repeat"
+    }
+  },
+  {
+    "pattern": "end.*conversation",
+    "intent": "assistant_control",
+    "parameters": {
+      "operation": "end"
+    }
+  },
+  {
+    "pattern": "clear.*conversation",
+    "intent": "assistant_control",
+    "parameters": {
+      "operation": "clear"
+    }
+  },
+  {
+    "pattern": "(stop|off).*camera|camera.*(stop|off)",
+    "intent": "toggle_camera",
+    "parameters": {
+      "enabled": false
+    }
+  },
+  {
+    "pattern": "(start|on).*camera|camera.*(start|on)",
+    "intent": "toggle_camera",
+    "parameters": {
+      "enabled": true
+    }
+  },
+  {
+    "pattern": "exit.*fullscreen",
+    "intent": "toggle_fullscreen",
+    "parameters": {
+      "enabled": false
+    }
+  },
+  {
+    "pattern": "(enter|open).*fullscreen",
+    "intent": "toggle_fullscreen",
+    "parameters": {
+      "enabled": true
+    }
+  },
+  {
+    "pattern": "hide.*controls",
+    "intent": "toggle_controls",
+    "parameters": {
+      "enabled": false
+    }
+  },
+  {
+    "pattern": "show.*controls",
+    "intent": "toggle_controls",
+    "parameters": {
+      "enabled": true
+    }
+  },
+  {
+    "pattern": "clear.*accessor",
+    "intent": "clear_look",
+    "parameters": {
+      "slot": "accessories"
+    }
+  },
+  {
+    "pattern": "(clear|reset).*look",
+    "intent": "clear_look",
+    "parameters": {}
+  },
+  {
+    "pattern": "swap.*(comparison|sides)",
+    "intent": "compare_looks",
+    "parameters": {
+      "swap": true
+    }
+  },
+  {
+    "pattern": "favorite.*(look|outfit)|show.*favorite",
+    "intent": "compare_looks",
+    "parameters": {
+      "favorites": true
+    }
+  },
+  {
+    "pattern": "before.*after",
+    "intent": "compare_looks",
+    "parameters": {
+      "mode": "slider"
+    }
+  },
+  {
+    "pattern": "open.*(comparison|compare)",
+    "intent": "navigate",
+    "parameters": {
+      "mode": "compare"
+    }
+  },
+  {
+    "pattern": "compare|comparison",
+    "intent": "compare_looks",
+    "parameters": {
+      "mode": "side"
+    }
+  },
+  {
+    "pattern": "(apply|restore).*(first|1|one).*outfit|apply.*first.*look",
+    "intent": "restore_look",
+    "parameters": {
+      "index": 1
+    }
+  },
+  {
+    "pattern": "(apply|restore).*second.*(outfit|look)",
+    "intent": "restore_look",
+    "parameters": {
+      "index": 2
+    }
+  },
+  {
+    "pattern": "previous.*(outfit|look)",
+    "intent": "restore_look",
+    "parameters": {
+      "direction": "previous"
+    }
+  },
+  {
+    "pattern": "capture.*(look|outfit)|take.*(photo|picture)",
+    "intent": "capture_look",
+    "parameters": {}
+  },
+  {
+    "pattern": "save.*(look|outfit)|(look|outfit).*save",
+    "intent": "save_look",
+    "parameters": {}
+  },
+  {
+    "pattern": "(add|try|show).*matching.*glasses",
+    "intent": "apply_eyewear",
+    "parameters": {}
+  },
+  {
+    "pattern": "suggest|recommend|wear.*(meeting|interview|office)|matching|match.*blazer|more formal|color combination",
+    "intent": "recommend_outfit",
+    "parameters": {},
+    "derive": "occasion"
+  },
+  {
+    "pattern": "open.*grooming",
+    "intent": "navigate",
+    "parameters": {
+      "mode": "grooming"
+    }
+  },
+  {
+    "pattern": "open.*eyewear",
+    "intent": "navigate",
+    "parameters": {
+      "mode": "eyewear"
+    }
+  },
+  {
+    "pattern": "open.*mirror",
+    "intent": "navigate",
+    "parameters": {
+      "mode": "mirror"
+    }
+  },
+  {
+    "pattern": "open.*try on",
+    "intent": "navigate",
+    "parameters": {
+      "mode": "tryon"
+    }
+  },
+  {
+    "pattern": "remove|take off",
+    "intent": "remove_item",
+    "parameters": {},
+    "derive": "slot"
+  },
+  {
+    "pattern": "reset.*adjust|reset.*hairstyle|reset.*clothing",
+    "intent": "adjust_overlay",
+    "parameters": {
+      "reset": true
+    },
+    "derive": "slot"
+  },
+  {
+    "pattern": "wider|bigger|narrower|smaller",
+    "intent": "adjust_overlay",
+    "parameters": {},
+    "derive": "size"
+  },
+  {
+    "pattern": "darker",
+    "intent": "adjust_overlay",
+    "parameters": {
+      "darker": true
+    },
+    "derive": "slot"
+  },
+  {
+    "pattern": "(hair|frame).*color|color.*(hair|frame)",
+    "intent": "adjust_overlay",
+    "parameters": {},
+    "derive": "color-slot"
+  },
+  {
+    "pattern": "hairstyle|hair",
+    "intent": "apply_hairstyle",
+    "parameters": {},
+    "derive": "style"
+  },
+  {
+    "pattern": "beard|moustache|mustache",
+    "intent": "apply_grooming",
+    "parameters": {},
+    "derive": "style"
+  },
+  {
+    "pattern": "glasses|sunglasses|eyewear",
+    "intent": "apply_eyewear",
+    "parameters": {},
+    "derive": "style"
+  },
+  {
+    "pattern": "accessor|tie|necklace|earring|hat|cap|hairband",
+    "intent": "apply_accessory",
+    "parameters": {},
+    "derive": "style"
+  },
+  {
+    "pattern": "(change|color).*(shirt|blazer|jacket)|shirt.*color",
+    "intent": "update_clothing_color",
+    "parameters": {},
+    "derive": "color"
+  },
+  {
+    "pattern": "blazer|jacket|shirt",
+    "intent": "apply_clothing",
+    "parameters": {},
+    "derive": "clothing"
+  }
+]

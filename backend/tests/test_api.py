@@ -1,4 +1,5 @@
 import base64
+import secrets
 import cv2
 import numpy as np
 import pytest
@@ -23,9 +24,10 @@ def client():
         with Session(engine) as session:
             yield session
     app.dependency_overrides[get_db] = db
-    with TestClient(app) as test:
+    with TestClient(app,client=('test-'+secrets.token_hex(8),50000)) as test:
         yield test
     app.dependency_overrides.clear()
+    assert app.state.clients == 0, 'WebSocket cleanup leaked a connection slot'
     engine.dispose()
 
 
@@ -104,5 +106,8 @@ def test_real_mediapipe_blank_frame():
         result = service.process(Frame(**envelope()))
         assert result.models['face'].state == result.models['pose'].state == 'ready'
         assert result.face == result.pose == []
+        segmented = service.process(Frame(**{**envelope(), "timestamp": 2, "segmentation": True}))
+        assert segmented.models['pose'].state == 'ready'
+        assert segmented.segmentation is None  # No invented mask for a blank image.
     finally:
         service.close()

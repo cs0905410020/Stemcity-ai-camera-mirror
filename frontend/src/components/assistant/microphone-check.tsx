@@ -1,0 +1,11 @@
+'use client';
+import {acquireMicrophone} from '@/services/assistant/microphone-session';
+import {useEffect,useRef,useState} from 'react';
+/** Explicit diagnostic: permission/device check only. No audio recorder or upload. */
+export function MicrophoneCheck(){
+  const lease=useRef<(()=>void)|null>(null);const stream=useRef<MediaStream|null>(null),generation=useRef(0),timer=useRef<ReturnType<typeof setTimeout>|null>(null);const [message,setMessage]=useState('Microphone has not been tested.'),[active,setActive]=useState(false);
+  const stop=()=>{lease.current?.();lease.current=null;generation.current++;if(timer.current)clearTimeout(timer.current);stream.current?.getTracks().forEach((t)=>t.stop());stream.current=null;setActive(false);};
+  const check=async()=>{stop();const token=generation.current;lease.current=acquireMicrophone(stop);setActive(true);setMessage('Requesting microphone permission… No recording or upload.');timer.current=setTimeout(()=>{if(token===generation.current){stop();setMessage('Microphone permission/device did not respond within 10 seconds. Check browser and operating-system privacy settings.');}},10000);try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Microphone access is unavailable. Use localhost or HTTPS.');const device=await navigator.mediaDevices.getUserMedia({audio:true,video:false});if(token!==generation.current){device.getTracks().forEach((t)=>t.stop());return;}if(timer.current)clearTimeout(timer.current);stream.current=device;setActive(true);setMessage(`Microphone opened: ${device.getAudioTracks()[0]?.label||'unnamed input'}. No audio is recorded or uploaded. Stopping after 3 seconds.`);timer.current=setTimeout(()=>{stop();setMessage('Microphone permission/device check passed. Spoken recognition accuracy has not been tested.');},3000);}catch(error){stop();setMessage(error instanceof Error?`${error.name}: ${error.message}`:String(error));}};
+  useEffect(()=>()=>{lease.current?.();generation.current++;if(timer.current)clearTimeout(timer.current);stream.current?.getTracks().forEach((t)=>t.stop());},[]);
+  return <div className="microphone-check"><button onClick={active?stop:check}>{active?'Stop microphone test':'Test microphone locally'}</button><output aria-live="polite">{active?'● MICROPHONE REQUESTED · ':''}{message}</output></div>;
+}

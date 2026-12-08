@@ -1,0 +1,15 @@
+{
+  "source": "actual-native-inference-blank-frames",
+  "frames": 20,
+  "camera_fps": null,
+  "live_tracking_fps": null,
+  "human_alignment": "not validated; no camera exposed to test browser",
+  "cold_inference_ms": 1218.6,
+  "warm_median_ms": 35.5,
+  "warm_p95_ms": 38.9,
+  "blank_inference_throughput_fps": 30.332056194125155,
+  "benchmark_process_cpu_percent": 111.59427449194443,
+  "benchmark_process_rss_mb": 209.22265625,
+  "measured_at": "2026-12-08T09:26:42Z",
+  "note": "Isolated benchmark process, 640x360 blank JPEG; excludes browser rendering/network and is not a live-person performance result."
+}

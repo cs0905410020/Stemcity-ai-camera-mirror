@@ -1,5 +1,171 @@
 {
   "$defs": {
+    "CoachingMeasurements": {
+      "properties": {
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "number"
+        },
+        "face_visible": {
+          "title": "Face Visible",
+          "type": "boolean"
+        },
+        "head": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Head"
+        },
+        "gaze": {
+          "$ref": "#/$defs/GazeEstimate"
+        },
+        "posture": {
+          "$ref": "#/$defs/PostureMeasurement"
+        },
+        "gestures": {
+          "$ref": "#/$defs/GestureMeasurement"
+        }
+      },
+      "required": [
+        "timestamp",
+        "face_visible",
+        "gaze",
+        "posture",
+        "gestures"
+      ],
+      "title": "CoachingMeasurements",
+      "type": "object"
+    },
+    "GazeEstimate": {
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "horizontal": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Horizontal"
+        },
+        "vertical": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vertical"
+        },
+        "quality": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quality"
+        },
+        "eye_visibility": {
+          "default": false,
+          "title": "Eye Visibility",
+          "type": "boolean"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        }
+      },
+      "required": [
+        "available"
+      ],
+      "title": "GazeEstimate",
+      "type": "object"
+    },
+    "GestureMeasurement": {
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "visible_wrists": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Visible Wrists",
+          "type": "integer"
+        },
+        "wrists": {
+          "items": {
+            "$ref": "#/$defs/WristPosition"
+          },
+          "maxItems": 2,
+          "title": "Wrists",
+          "type": "array"
+        },
+        "detailed_hands": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Detailed Hands",
+          "type": "integer"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "available",
+        "visible_wrists",
+        "wrists",
+        "detailed_hands",
+        "method"
+      ],
+      "title": "GestureMeasurement",
+      "type": "object"
+    },
     "Landmark": {
       "properties": {
         "x": {
@@ -61,6 +227,174 @@
         }
       },
       "title": "ModelStatus",
+      "type": "object"
+    },
+    "PostureMeasurement": {
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "quality": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quality"
+        },
+        "shoulder_tilt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shoulder Tilt"
+        },
+        "center_x": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Center X"
+        },
+        "shoulder_width": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shoulder Width"
+        },
+        "neck_offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Neck Offset"
+        },
+        "torso_tilt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Torso Tilt"
+        },
+        "forward_proxy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forward Proxy"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        }
+      },
+      "required": [
+        "available"
+      ],
+      "title": "PostureMeasurement",
+      "type": "object"
+    },
+    "SegmentationMask": {
+      "properties": {
+        "image": {
+          "title": "Image",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "image",
+        "width",
+        "height"
+      ],
+      "title": "SegmentationMask",
+      "type": "object"
+    },
+    "WristPosition": {
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "WristPosition",
       "type": "object"
     }
   },
@@ -137,6 +471,69 @@
       ],
       "default": null,
       "title": "Head Orientation"
+    },
+    "person_count": {
+      "default": 0,
+      "title": "Person Count",
+      "type": "integer"
+    },
+    "primary_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Primary Id"
+    },
+    "segmentation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SegmentationMask"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "face_geometry": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Face Geometry"
+    },
+    "hands": {
+      "default": [],
+      "items": {
+        "items": {
+          "$ref": "#/$defs/Landmark"
+        },
+        "type": "array"
+      },
+      "title": "Hands",
+      "type": "array"
+    },
+    "coaching": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoachingMeasurements"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "models": {
       "additionalProperties": {

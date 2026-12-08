@@ -23,6 +23,21 @@
       "minLength": 4,
       "title": "Image",
       "type": "string"
+    },
+    "segmentation": {
+      "default": false,
+      "title": "Segmentation",
+      "type": "boolean"
+    },
+    "coaching": {
+      "default": false,
+      "title": "Coaching",
+      "type": "boolean"
+    },
+    "hands": {
+      "default": false,
+      "title": "Hands",
+      "type": "boolean"
     }
   },
   "required": [

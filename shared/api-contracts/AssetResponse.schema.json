@@ -1,0 +1,317 @@
+{
+  "$defs": {
+    "AnchorConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "hair",
+            "beard",
+            "moustache",
+            "eyewear",
+            "ears",
+            "head",
+            "neck",
+            "tie",
+            "bowtie"
+          ],
+          "title": "Target",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/Point"
+        },
+        "extent": {
+          "$ref": "#/$defs/Point"
+        },
+        "minimum_confidence": {
+          "default": 0.6,
+          "maximum": 1,
+          "minimum": 0.3,
+          "title": "Minimum Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "title": "AnchorConfiguration",
+      "type": "object"
+    },
+    "Offset": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "default": 0,
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 0,
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "title": "Offset",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "RenderingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "enum": [
+            "hair",
+            "beard",
+            "moustache",
+            "eyewear",
+            "earrings",
+            "necklace",
+            "headwear",
+            "hairband",
+            "tie",
+            "bowtie"
+          ],
+          "title": "Slot",
+          "type": "string"
+        },
+        "order": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "background_order": {
+          "default": 5,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Background Order",
+          "type": "integer"
+        },
+        "occlusion": {
+          "default": "none",
+          "enum": [
+            "none",
+            "person-cutout"
+          ],
+          "title": "Occlusion",
+          "type": "string"
+        },
+        "lens_path": {
+          "default": "",
+          "title": "Lens Path",
+          "type": "string"
+        },
+        "max_yaw": {
+          "default": 55,
+          "maximum": 85,
+          "minimum": 10,
+          "title": "Max Yaw",
+          "type": "number"
+        },
+        "max_pitch": {
+          "default": 45,
+          "maximum": 85,
+          "minimum": 10,
+          "title": "Max Pitch",
+          "type": "number"
+        }
+      },
+      "required": [
+        "slot",
+        "order"
+      ],
+      "title": "RenderingConfiguration",
+      "type": "object"
+    },
+    "TransformConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 0.1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 0.1,
+          "title": "Height",
+          "type": "number"
+        },
+        "offset": {
+          "$ref": "#/$defs/Offset"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "perspective": {
+          "default": false,
+          "title": "Perspective",
+          "type": "boolean"
+        }
+      },
+      "title": "TransformConfiguration",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "integer"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "hairstyles",
+        "grooming",
+        "eyewear",
+        "accessories"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "subcategory": {
+      "title": "Subcategory",
+      "type": "string"
+    },
+    "asset_path": {
+      "title": "Asset Path",
+      "type": "string"
+    },
+    "thumbnail_path": {
+      "title": "Thumbnail Path",
+      "type": "string"
+    },
+    "foreground_path": {
+      "title": "Foreground Path",
+      "type": "string"
+    },
+    "background_path": {
+      "title": "Background Path",
+      "type": "string"
+    },
+    "color_mask_path": {
+      "title": "Color Mask Path",
+      "type": "string"
+    },
+    "anchor_config": {
+      "$ref": "#/$defs/AnchorConfiguration"
+    },
+    "transform_config": {
+      "$ref": "#/$defs/TransformConfiguration"
+    },
+    "rendering_config": {
+      "$ref": "#/$defs/RenderingConfiguration"
+    },
+    "colors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Colors",
+      "type": "array"
+    },
+    "active": {
+      "title": "Active",
+      "type": "boolean"
+    },
+    "sort_order": {
+      "title": "Sort Order",
+      "type": "integer"
+    },
+    "created_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Created At"
+    },
+    "updated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Updated At"
+    },
+    "variants": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Variants",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "category",
+    "subcategory",
+    "asset_path",
+    "thumbnail_path",
+    "foreground_path",
+    "background_path",
+    "color_mask_path",
+    "anchor_config",
+    "transform_config",
+    "rendering_config",
+    "colors",
+    "active",
+    "sort_order",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "AssetResponse",
+  "type": "object"
+}

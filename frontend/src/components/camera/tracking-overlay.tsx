@@ -15,9 +15,9 @@ export function TrackingOverlay({ videoRef }: { videoRef: RefObject<HTMLVideoEle
       const { width, height } = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
       canvas.width = width * dpr; canvas.height = height * dpr; ctx.scale(dpr, dpr);
-      const { result, showFace, showPose } = useMirror.getState();
+      const { result, showFace, showPose,objectFit } = useMirror.getState();
       if (!result || !video?.videoWidth) return;
-      const point = (p: Landmark) => project(p.x, p.y, width, height, video.videoWidth, video.videoHeight);
+      const point = (p: Landmark) => project(p.x, p.y, width, height, video.videoWidth, video.videoHeight,true,objectFit);
       const visible = (p: Landmark | undefined): p is Landmark => !!p && (p.visibility === null || p.visibility > 0.5);
       if (showPose) {
         ctx.strokeStyle = '#a7dace'; ctx.lineWidth = 2; ctx.shadowColor = '#a7dace'; ctx.shadowBlur = 8;
@@ -37,9 +37,10 @@ export function TrackingOverlay({ videoRef }: { videoRef: RefObject<HTMLVideoEle
     };
     const unsubscribe = useMirror.subscribe(draw);
     const observer = new ResizeObserver(draw); observer.observe(canvas);
-    videoRef.current?.addEventListener('loadedmetadata', draw);
+    const video = videoRef.current;
+    video?.addEventListener('loadedmetadata', draw);
     draw();
-    return () => { unsubscribe(); observer.disconnect(); videoRef.current?.removeEventListener('loadedmetadata', draw); };
+    return () => { unsubscribe(); observer.disconnect(); video?.removeEventListener('loadedmetadata', draw); };
   }, [videoRef]);
   return <canvas ref={canvasRef} className="tracking-canvas" aria-label="Live face and body landmarks" />;
 }

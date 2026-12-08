@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "Category": {
+      "enum": [
+        "shirt",
+        "t-shirt",
+        "blazer",
+        "jacket"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "GarmentAnchors": {
+      "properties": {
+        "left_shoulder": {
+          "$ref": "#/$defs/Point"
+        },
+        "right_shoulder": {
+          "$ref": "#/$defs/Point"
+        },
+        "left_hip": {
+          "$ref": "#/$defs/Point"
+        },
+        "right_hip": {
+          "$ref": "#/$defs/Point"
+        }
+      },
+      "required": [
+        "left_shoulder",
+        "right_shoulder",
+        "left_hip",
+        "right_hip"
+      ],
+      "title": "GarmentAnchors",
+      "type": "object"
+    },
+    "Offset": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "default": 0,
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 0,
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "title": "Offset",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Point",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "integer"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "category": {
+      "$ref": "#/$defs/Category"
+    },
+    "asset_path": {
+      "title": "Asset Path",
+      "type": "string"
+    },
+    "thumbnail_path": {
+      "title": "Thumbnail Path",
+      "type": "string"
+    },
+    "mask_path": {
+      "title": "Mask Path",
+      "type": "string"
+    },
+    "colors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Colors",
+      "type": "array"
+    },
+    "patterns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Patterns",
+      "type": "array"
+    },
+    "anchors": {
+      "$ref": "#/$defs/GarmentAnchors"
+    },
+    "default_scale": {
+      "title": "Default Scale",
+      "type": "number"
+    },
+    "width_adjustment": {
+      "title": "Width Adjustment",
+      "type": "number"
+    },
+    "height_adjustment": {
+      "title": "Height Adjustment",
+      "type": "number"
+    },
+    "position_offset": {
+      "$ref": "#/$defs/Offset"
+    },
+    "active": {
+      "title": "Active",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "category",
+    "asset_path",
+    "thumbnail_path",
+    "mask_path",
+    "colors",
+    "patterns",
+    "anchors",
+    "default_scale",
+    "width_adjustment",
+    "height_adjustment",
+    "position_offset",
+    "active"
+  ],
+  "title": "ClothingResponse",
+  "type": "object"
+}
