@@ -71,6 +71,31 @@ class ProviderDouble:
     async def release(self):self.released=True
 
 
+def test_release_failure_cleans_inputs_and_keeps_worker_available(tmp_path):
+    class BrokenRelease(ProviderDouble):
+        async def release(self):raise RuntimeError('simulated provider cleanup failure')
+    async def run():
+        engines=iter([BrokenRelease(),ProviderDouble()])
+        manager=InferenceJobManager(Settings(ai_temp_dir=tmp_path),lambda *_:next(engines))
+        try:
+            request=GenerateRequest(image=encoded(),clothing_id=1)
+            first=await manager.submit(SESSION,request,Image.new('RGB',(256,256)),Image.new('RGB',(256,256)),600)
+            for _ in range(100):
+                if manager.get(first['id'],SESSION)['completed_at']:break
+                await asyncio.sleep(.01)
+            job=manager.get(first['id'],SESSION)
+            assert job['status']=='failed' and job['error']['code']=='release_failed'
+            assert not list(job['directory'].iterdir())
+            second=await manager.submit(OTHER,request,Image.new('RGB',(256,256)),Image.new('RGB',(256,256)),600)
+            for _ in range(100):
+                if manager.get(second['id'],OTHER)['status']=='completed':break
+                await asyncio.sleep(.01)
+            assert manager.get(second['id'],OTHER)['status']=='completed'
+            assert not manager.worker.done()
+        finally:await manager.close()
+    asyncio.run(run())
+
+
 def test_job_completion_private_result_and_input_cleanup(tmp_path):
     async def run():
         manager=InferenceJobManager(Settings(ai_temp_dir=tmp_path),lambda *_:ProviderDouble())

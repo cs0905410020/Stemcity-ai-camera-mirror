@@ -8,6 +8,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 from starlette.websockets import WebSocketDisconnect
+from starlette.testclient import WebSocketDenialResponse
 from app.main import app
 from app.database.base import Base, get_db
 from app.models import entities
@@ -24,7 +25,7 @@ def client():
         with Session(engine) as session:
             yield session
     app.dependency_overrides[get_db] = db
-    with TestClient(app,client=('test-'+secrets.token_hex(8),50000)) as test:
+    with TestClient(app,base_url='http://localhost',client=('test-'+secrets.token_hex(8),50000)) as test:
         yield test
     app.dependency_overrides.clear()
     assert app.state.clients == 0, 'WebSocket cleanup leaked a connection slot'
@@ -49,6 +50,17 @@ def test_health_and_settings(client):
     assert client.put('/api/v1/settings', json={**values, "tracking_fps": 99}).status_code == 422
 
 
+def test_host_boundary(client):
+    for path in ['/api/v1/health', '/api/v1/presentation/history', '/assets/clothing/example.png']:
+        assert client.get(path, headers={'host': 'attacker.invalid:8000'}).status_code == 400
+    assert client.get('/api/v1/health', headers={'host': '127.0.0.1:8000'}).status_code == 200
+    assert client.get('/api/v1/health', headers={'host': 'localhost:8000'}).status_code == 200
+    with pytest.raises(WebSocketDenialResponse) as error:
+        with client.websocket_connect('ws://attacker.invalid/ws/tracking'):
+            pass
+    assert error.value.status_code == 400
+
+
 def test_cors(client):
     assert client.get('/api/v1/health', headers={"origin": "http://evil.example"}).headers.get('access-control-allow-origin') is None
     assert client.get('/api/v1/health', headers={"origin": "http://localhost:4091"}).headers['access-control-allow-origin'] == 'http://localhost:4091'
@@ -56,12 +68,12 @@ def test_cors(client):
 
 def test_websocket_origin_denied(client):
     with pytest.raises(WebSocketDisconnect):
-        with client.websocket_connect('/ws/tracking', headers={"origin": "http://evil.example"}):
+        with client.websocket_connect('ws://localhost/ws/tracking', headers={"origin": "http://evil.example"}):
             pass
 
 
 def test_websocket_validation(client):
-    with client.websocket_connect('/ws/tracking', headers={"origin": "http://localhost:4091"}) as ws:
+    with client.websocket_connect('ws://localhost/ws/tracking', headers={"origin": "http://localhost:4091"}) as ws:
         ws.send_json({"type": "frame", "frame_id": -1})
         with pytest.raises(WebSocketDisconnect) as exc:
             ws.receive_json()
@@ -72,7 +84,7 @@ def test_websocket_real_pipeline_missing_models(client, tmp_path):
     previous = app.state.tracking_factory
     app.state.tracking_factory = lambda settings: TrackingService(Settings(model_dir=tmp_path))
     try:
-        with client.websocket_connect('/ws/tracking', headers={"origin": "http://localhost:4091"}) as ws:
+        with client.websocket_connect('ws://localhost/ws/tracking', headers={"origin": "http://localhost:4091"}) as ws:
             ws.send_json(envelope())
             response = ws.receive_json()
             assert response['frame_id'] == 1

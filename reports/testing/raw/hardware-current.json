@@ -1,0 +1,43 @@
+{
+  "os": "Windows-10-10.0.26300-SP0",
+  "cpu_architecture": "AMD64",
+  "cpu_name": "Intel64 Family 6 Model 85 Stepping 7, GenuineIntel",
+  "physical_cores": 18,
+  "logical_cores": 36,
+  "ram_total_mb": 32559,
+  "ram_available_mb": 6113,
+  "gpus": [
+    {
+      "manufacturer": "NVIDIA",
+      "name": "Quadro P600",
+      "vram_total_mb": 2048,
+      "vram_free_mb": 514,
+      "compute_capability": "6.1",
+      "bf16_hardware": false
+    }
+  ],
+  "torch_installed_in_web_environment": false,
+  "cuda_runtime_available": null,
+  "pytorch_devices": null,
+  "onnxruntime_installed": false,
+  "supported_model_devices": [
+    "cpu",
+    "cuda"
+  ],
+  "unsupported_model_devices": [
+    "directml",
+    "mps",
+    "onnxruntime"
+  ],
+  "precision_note": "FASHN uses BF16 on supported CUDA hardware, otherwise FP32. No blanket FP16/quantization support.",
+  "recommended_mode": "live",
+  "experimental_video_available": false,
+  "errors": [],
+  "measured_at": 1796811917.676542,
+  "isolated_ai_runtime": {
+    "available": false,
+    "reason": "Isolated AI Python is not installed",
+    "cuda_available": null,
+    "devices": []
+  }
+}

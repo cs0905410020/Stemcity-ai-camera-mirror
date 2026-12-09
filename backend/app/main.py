@@ -2,6 +2,7 @@ import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.core.assets import SafeAssetFiles
 from pathlib import Path
 from app.api.routes.clothing import router as clothing_router
@@ -29,6 +30,7 @@ app.state.tracking_factory = TrackingService
 app.add_middleware(RequestLimits,allowed_origins=settings.allowed_origins)
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins,
                    allow_methods=["GET", "PUT", "POST", "PATCH", "DELETE"], allow_headers=["Content-Type","X-Mirror-Session"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts, www_redirect=False)
 app.include_router(router)
 app.include_router(clothing_router)
 app.include_router(assets_router)

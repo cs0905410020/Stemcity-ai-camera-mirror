@@ -1,0 +1,55 @@
+import {test,expect} from '@playwright/test';
+test.use({permissions:['camera'],launchOptions:{args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}});
+test.describe('simulated camera - not physical hardware validation',()=>{
+  test('one video stream, real WebSocket, repeated start and stop',async({page})=>{
+    let connections=0,received=false;
+    page.on('websocket',socket=>{if(socket.url().endsWith('/ws/tracking')){connections++;socket.on('framereceived',()=>{received=true;});}});
+    await page.goto('/');await page.getByRole('button',{name:'Start my mirror'}).click();
+    await expect(page.getByRole('button',{name:'Stop camera',exact:true})).toBeVisible();
+    const video=page.getByLabel('Horizontally mirrored live webcam');
+    await expect.poll(()=>video.evaluate((element:HTMLVideoElement)=>element.videoWidth)).toBeGreaterThan(0);
+    expect(await video.evaluate(element=>getComputedStyle(element).transform)).toContain('-1');
+    expect(await page.locator('video').count()).toBe(1);
+    await expect.poll(()=>received,{timeout:20000}).toBe(true);
+    await test.info().attach('simulated-camera-dimensions',{body:JSON.stringify(await video.evaluate((element:HTMLVideoElement)=>({width:element.videoWidth,height:element.videoHeight,mirrored:getComputedStyle(element).transform}))),contentType:'application/json'});
+    await page.getByRole('navigation',{name:'Mirror tools'}).getByRole('button',{name:'Compare',exact:true}).click();
+    const controls=page.getByRole('region',{name:'Comparison controls'});
+    for(let i=0;i<4;i++){
+      await controls.getByRole('button',{name:'Capture current look',exact:true}).click();
+      await expect(controls.locator('.outfit-card')).toHaveCount(i+1);
+      await page.getByRole('button',{name:'Close capture',exact:true}).click();
+    }
+    await controls.getByRole('button',{name:'Four looks',exact:true}).click();
+    for(let i=0;i<4;i++)await controls.getByLabel(`Comparison position ${i+1}`).selectOption({label:`Look ${i+1}`});
+    await expect(page.locator('.comparison-grid > article')).toHaveCount(4);
+    await controls.getByRole('button',{name:'Before / after',exact:true}).click();
+    await expect(page.getByRole('slider',{name:'Before and after divider'})).toBeVisible();
+    await controls.getByRole('button',{name:'Download comparison',exact:true}).click();
+    await expect(page.getByRole('dialog',{name:'Outfit capture preview'})).toBeVisible();
+    await page.getByRole('button',{name:'Close capture',exact:true}).click();
+    await controls.getByRole('button',{name:'Live split',exact:true}).click();
+    await expect(page.getByLabel('Single-camera live split comparison')).toBeVisible();
+    await controls.getByRole('button',{name:'Freeze comparison',exact:true}).click();
+    await controls.getByRole('button',{name:'Resume live',exact:true}).click();
+    expect(await page.locator('video').count()).toBe(1);
+    expect(connections).toBe(1);
+    const card=controls.locator('.outfit-card').first();
+    await card.getByRole('textbox',{name:'Rename Look 1'}).fill('QA renamed look');
+    await card.getByRole('textbox').blur();
+    await expect(card.getByRole('textbox')).toHaveValue('QA renamed look');
+    await card.getByRole('button',{name:'Apply Look',exact:true}).click();
+    page.on('dialog',dialog=>dialog.accept());
+    await controls.getByRole('checkbox',{name:'Allow optional persistent local image storage'}).check();
+    await card.getByRole('button',{name:'Persist locally',exact:true}).click();
+    await expect(card.getByRole('button',{name:'Saved locally',exact:true})).toBeVisible();
+    await card.getByRole('button',{name:'Delete',exact:true}).click();
+    await expect(controls.locator('.outfit-card')).toHaveCount(3);
+    await controls.getByRole('button',{name:'Clear captured looks',exact:true}).click();
+    await expect(controls.locator('.outfit-card')).toHaveCount(0);
+    await page.getByRole('button',{name:'Stop camera',exact:true}).click();
+    expect(await video.evaluate((element:HTMLVideoElement)=>element.srcObject)).toBeNull();
+    await page.getByRole('button',{name:'Start camera',exact:true}).click();
+    await expect(page.getByRole('button',{name:'Stop camera',exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'Stop camera',exact:true}).click();
+  });
+});

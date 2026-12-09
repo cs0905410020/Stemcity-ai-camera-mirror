@@ -9,6 +9,20 @@ from app.services.presentation.head import HeadOrientationService
 from app.services.presentation.reports import PracticeScoreService,ReportGenerationService
 from app.services.presentation.sessions import sessions
 from app.schemas.presentation import PracticeSettings,SessionEnd,Metric
+from unittest.mock import Mock
+from app.services.presentation.sessions import PresentationSessionService
+
+
+def test_database_failure_allows_report_retry():
+    service=PresentationSessionService()
+    key=service.create(PracticeSettings(history=True))['id']
+    db=Mock();db.commit.side_effect=RuntimeError('simulated database outage')
+    with pytest.raises(RuntimeError):service.end(key,SessionEnd(actual_duration=0),db)
+    assert service.get(key)['status']=='running' and service.get(key)['report'] is None
+    db.rollback.assert_called_once()
+    db.commit.side_effect=None
+    result=service.end(key,SessionEnd(actual_duration=0),db)
+    assert result['persisted'] and service.get(key)['status']=='completed'
 
 
 def face():

@@ -19,6 +19,12 @@ class OutfitService:
     def get(self,key:int)->SavedOutfit:return require_record(self.db,SavedOutfit,key)
     def create(self,name:str,configuration:LookConfiguration,favorite:bool)->SavedOutfit:
         if configuration.clothing:GarmentConfigurationService(ClothingCatalogueService(self.db)).configure(configuration.clothing)
+        if configuration.base_clothing:
+            base=GarmentConfigurationService(ClothingCatalogueService(self.db)).configure(configuration.base_clothing)
+            if base.item.category not in ['shirt','t-shirt']:
+                raise HTTPException(422,detail='The base layer must be a shirt or T-shirt')
+            if not configuration.clothing or ClothingCatalogueService(self.db).get(configuration.clothing.clothing_id).category not in ['blazer','jacket']:
+                raise HTTPException(422,detail='A base layer requires a blazer or jacket outer layer')
         slots=set()
         for overlay in configuration.overlays:
             entry=AssetCatalogueService(self.db,overlay.kind).configure(overlay)

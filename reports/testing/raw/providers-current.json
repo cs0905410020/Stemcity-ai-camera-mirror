@@ -1,0 +1,186 @@
+[
+  {
+    "id": "live",
+    "model": "landmark-2d",
+    "remote": false,
+    "available": true,
+    "reason": "Existing browser renderer; no image generation",
+    "execution": "browser",
+    "capabilities": {
+      "single_garment": true
+    }
+  },
+  {
+    "id": "enhanced",
+    "model": "body-mesh-2d",
+    "remote": false,
+    "available": true,
+    "reason": "Browser mesh warp with existing pose/person mask; approximate 2D preview",
+    "execution": "browser",
+    "capabilities": {
+      "single_garment": true
+    }
+  },
+  {
+    "id": "local",
+    "model": "fashn-vton-1.5",
+    "remote": false,
+    "available": false,
+    "reason": "Local AI is disabled; install the isolated optional environment and enable it explicitly",
+    "device": "cpu",
+    "runtime_verified": false,
+    "capabilities": {
+      "id": "fashn-vton-1.5",
+      "name": "FASHN VTON",
+      "version": "1.5",
+      "source": "https://github.com/fashn-AI/fashn-vton-1.5",
+      "weights": "https://huggingface.co/fashn-ai/fashn-vton-1.5",
+      "code_license": "Apache-2.0",
+      "weight_license": "Apache-2.0",
+      "commercial_status": "blocked: bundled human parser inherits non-commercial SegFormer license",
+      "dependencies": [
+        {
+          "name": "fashn-human-parser / SegFormer",
+          "license": "NVIDIA Source Code License (non-commercial research/evaluation)",
+          "source": "https://github.com/fashn-AI/fashn-human-parser#license"
+        },
+        {
+          "name": "DWPose / YOLOX",
+          "license": "Apache-2.0",
+          "source": "https://github.com/fashn-AI/fashn-vton-1.5#license"
+        }
+      ],
+      "attribution": "Retain Apache license/NOTICE and all dependency notices; evaluate full pipeline rights before deployment",
+      "categories": [
+        "shirt",
+        "t-shirt",
+        "blazer",
+        "jacket",
+        "sweater",
+        "hoodie",
+        "kurta",
+        "tops"
+      ],
+      "model_categories": [
+        "tops"
+      ],
+      "resolution": [
+        576,
+        864
+      ],
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "precision": [
+        "float32",
+        "bfloat16 on supported CUDA"
+      ],
+      "options": {
+        "quality_steps": {
+          "fast": 20,
+          "balanced": 30,
+          "high": 50
+        },
+        "seed": [
+          0,
+          4294967295
+        ]
+      },
+      "limitations": [
+        "Single garment only",
+        "No guaranteed sizing/identity/logo fidelity",
+        "Kurta is upper-body visualization only, not full-body fitting",
+        "CPU latency unbenchmarked; Pascal runs FP32, not BF16"
+      ],
+      "verified_at": "2026-12-08"
+    }
+  },
+  {
+    "id": "remote",
+    "model": "fashn-vton-1.5",
+    "remote": true,
+    "available": false,
+    "reason": "Configure HTTPS remote server (or loopback HTTP); bundled parser blocks commercial use",
+    "runtime_verified": false,
+    "destination": null,
+    "capabilities": {
+      "id": "fashn-vton-1.5",
+      "name": "FASHN VTON",
+      "version": "1.5",
+      "source": "https://github.com/fashn-AI/fashn-vton-1.5",
+      "weights": "https://huggingface.co/fashn-ai/fashn-vton-1.5",
+      "code_license": "Apache-2.0",
+      "weight_license": "Apache-2.0",
+      "commercial_status": "blocked: bundled human parser inherits non-commercial SegFormer license",
+      "dependencies": [
+        {
+          "name": "fashn-human-parser / SegFormer",
+          "license": "NVIDIA Source Code License (non-commercial research/evaluation)",
+          "source": "https://github.com/fashn-AI/fashn-human-parser#license"
+        },
+        {
+          "name": "DWPose / YOLOX",
+          "license": "Apache-2.0",
+          "source": "https://github.com/fashn-AI/fashn-vton-1.5#license"
+        }
+      ],
+      "attribution": "Retain Apache license/NOTICE and all dependency notices; evaluate full pipeline rights before deployment",
+      "categories": [
+        "shirt",
+        "t-shirt",
+        "blazer",
+        "jacket",
+        "sweater",
+        "hoodie",
+        "kurta",
+        "tops"
+      ],
+      "model_categories": [
+        "tops"
+      ],
+      "resolution": [
+        576,
+        864
+      ],
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "precision": [
+        "float32",
+        "bfloat16 on supported CUDA"
+      ],
+      "options": {
+        "quality_steps": {
+          "fast": 20,
+          "balanced": 30,
+          "high": 50
+        },
+        "seed": [
+          0,
+          4294967295
+        ]
+      },
+      "limitations": [
+        "Single garment only",
+        "No guaranteed sizing/identity/logo fidelity",
+        "Kurta is upper-body visualization only, not full-body fitting",
+        "CPU latency unbenchmarked; Pascal runs FP32, not BF16"
+      ],
+      "verified_at": "2026-12-08"
+    }
+  },
+  {
+    "id": "fashn",
+    "model": "tryon-v1.6",
+    "remote": true,
+    "available": false,
+    "reason": "FASHN API requires a server key and operator review of service/privacy/commercial terms",
+    "runtime_verified": false,
+    "destination": "https://api.fashn.ai",
+    "capabilities": {
+      "single_garment": true
+    }
+  }
+]

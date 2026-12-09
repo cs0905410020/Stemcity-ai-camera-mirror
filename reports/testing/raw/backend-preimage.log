@@ -1,0 +1,113 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_____________________________ test_host_boundary ______________________________
+
+client = <starlette.testclient.TestClient object at 0x000002135D913AD0>
+
+    def test_host_boundary(client):
+        for path in ['/api/v1/health', '/api/v1/presentation/history', '/assets/clothing/example.png']:
+>           assert client.get(path, headers={'host': 'attacker.invalid:8000'}).status_code == 400
+E           AssertionError: assert 200 == 400
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +    where <Response [200 OK]> = get('/api/v1/health', headers={'host': 'attacker.invalid:8000'})
+E            +      where get = <starlette.testclient.TestClient object at 0x000002135D913AD0>.get
+
+tests\test_api.py:55: AssertionError
+_______________ test_saved_base_layer_availability_and_category _______________
+
+catalogue = <starlette.testclient.TestClient object at 0x000002135D4FE610>
+
+    def test_saved_base_layer_availability_and_category(catalogue):
+        body={'name':'Layers','storage_consent':True,'configuration':{'base_clothing':{'clothing_id':999}}}
+>       assert catalogue.post('/api/v1/outfits',json=body).status_code==404
+E       AssertionError: assert 201 == 404
+E        +  where 201 = <Response [201 Created]>.status_code
+E        +    where <Response [201 Created]> = post('/api/v1/outfits', json={'name': 'Layers', 'storage_consent': True, 'configuration': {'base_clothing': {'clothing_id': 999}}})
+E        +      where post = <starlette.testclient.TestClient object at 0x000002135D4FE610>.post
+
+tests\test_phase6.py:75: AssertionError
+________ test_release_failure_cleans_inputs_and_keeps_worker_available ________
+
+tmp_path = WindowsPath('C:/Users/DELL/AppData/Local/Temp/pytest-of-DELL/pytest-34/test_release_failure_cleans_in0')
+
+    def test_release_failure_cleans_inputs_and_keeps_worker_available(tmp_path):
+        class BrokenRelease(ProviderDouble):
+            async def release(self):raise RuntimeError('simulated provider cleanup failure')
+        async def run():
+            engines=iter([BrokenRelease(),ProviderDouble()])
+            manager=InferenceJobManager(Settings(ai_temp_dir=tmp_path),lambda *_:next(engines))
+            try:
+                request=GenerateRequest(image=encoded(),clothing_id=1)
+                first=await manager.submit(SESSION,request,Image.new('RGB',(256,256)),Image.new('RGB',(256,256)),600)
+                for _ in range(100):
+                    if manager.get(first['id'],SESSION)['completed_at']:break
+                    await asyncio.sleep(.01)
+                job=manager.get(first['id'],SESSION)
+                assert job['status']=='failed' and job['error']['code']=='release_failed'
+                assert not list(job['directory'].iterdir())
+                second=await manager.submit(OTHER,request,Image.new('RGB',(256,256)),Image.new('RGB',(256,256)),600)
+                for _ in range(100):
+                    if manager.get(second['id'],OTHER)['status']=='completed':break
+                    await asyncio.sleep(.01)
+                assert manager.get(second['id'],OTHER)['status']=='completed'
+                assert not manager.worker.done()
+            finally:await manager.close()
+>       asyncio.run(run())
+
+tests\test_ai_tryon.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python311\Lib\asyncio\runners.py:190: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python311\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python311\Lib\asyncio\base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        engines=iter([BrokenRelease(),ProviderDouble()])
+        manager=InferenceJobManager(Settings(ai_temp_dir=tmp_path),lambda *_:next(engines))
+        try:
+            request=GenerateRequest(image=encoded(),clothing_id=1)
+            first=await manager.submit(SESSION,request,Image.new('RGB',(256,256)),Image.new('RGB',(256,256)),600)
+            for _ in range(100):
+                if manager.get(first['id'],SESSION)['completed_at']:break
+                await asyncio.sleep(.01)
+            job=manager.get(first['id'],SESSION)
+>           assert job['status']=='failed' and job['error']['code']=='release_failed'
+E           AssertionError: assert ('finalizing' == 'failed'
+E             
+E             - failed
+E             + finalizing)
+
+tests\test_ai_tryon.py:87: AssertionError
+__________________ test_database_failure_allows_report_retry __________________
+
+    def test_database_failure_allows_report_retry():
+        service=PresentationSessionService()
+        key=service.create(PracticeSettings(history=True))['id']
+        db=Mock();db.commit.side_effect=RuntimeError('simulated database outage')
+        with pytest.raises(RuntimeError):service.end(key,SessionEnd(actual_duration=0),db)
+>       assert service.get(key)['status']=='running' and service.get(key)['report'] is None
+E       AssertionError: assert ('completed' == 'running'
+E         
+E         - running
+E         + completed)
+
+tests\test_presentation.py:21: AssertionError
+============================== warnings summary ===============================
+..\..\..\..\..\PhpstormProjects\Stemcity-ai-camera-mirror\backend\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\DELL\PhpstormProjects\Stemcity-ai-camera-mirror\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_api.py::test_host_boundary - AssertionError: assert 200 == 400
+FAILED tests/test_phase6.py::test_saved_base_layer_availability_and_category
+FAILED tests/test_ai_tryon.py::test_release_failure_cleans_inputs_and_keeps_worker_available
+FAILED tests/test_presentation.py::test_database_failure_allows_report_retry
+4 failed, 1 warning in 5.25s
+

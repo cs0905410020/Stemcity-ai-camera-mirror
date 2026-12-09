@@ -1,0 +1,10 @@
+{
+  "requests": 240,
+  "concurrency": 8,
+  "successful": 240,
+  "failures": [],
+  "duration_seconds": 1.5078313999993043,
+  "median_ms": 34.3895999999404,
+  "p95_ms": 65.07119999969291,
+  "scope": "read-only local HTTP while blank-frame WS soak is running; not public-network capacity"
+}

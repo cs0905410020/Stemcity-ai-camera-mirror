@@ -239,7 +239,19 @@ The actual 20-frame CPU benchmark measured **34.7 ms warm median / 39.4 ms p95**
 
 See [Phase 6 implementation, file inventory, API details, limitations and manual checklist](docs/phase6.md). Its test and sensor results above are historical. Later Phase 7 webcam validation is recorded below; optional model/provider and physical microphone sign-off remain outstanding.
 
-## Phase 7 — presentation practice
+## QA validation (December 2026)
+
+Current results, remaining release gates and raw evidence are in [reports/testing/TEST_SUMMARY.md](reports/testing/TEST_SUMMARY.md). Phase 9 is not implemented. Passing software tests do not certify physical camera alignment, microphone accuracy or photorealistic AI generation.
+
+From `backend`, run `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`, then `.\.venv\Scripts\python.exe -m pytest --cov=app --cov-branch`. Python correctness lint: `.\.venv\Scripts\python.exe -m ruff check app scripts tests --select E9,F63,F7,F82`. This lint scope checks syntax and undefined/invalid operations; it is not a complete style or static type audit. Use a Node version satisfying the installed tooling's engine range (`^20.19.0 || ^22.13.0 || >=24`); the QA machine's Node 22.12 emitted an engine warning despite passing tests.
+
+From `frontend`, run `npm ci`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`, `npm run build`, `npx playwright install chromium`, then `npm run test:e2e`. Stop development servers on 4091/8000 first. Browser tests refuse to reuse existing servers, create a disposable SQLite database, seed repository-owned art, and use a simulated camera in an isolated Chromium profile. They do not test your physical webcam or microphone. In PowerShell, `$env:MIRROR_QA_DEV='1'; npm run test:e2e` runs the same workflows against `next dev`; remove that environment variable to return to production tests.
+
+For a repeatable blank-frame inference soak, use separate backend terminals: `.\.venv\Scripts\python.exe scripts/qa_server.py --port 8011`, then `.\.venv\Scripts\python.exe scripts/qa_soak.py --seconds 1800 --output ../reports/testing/raw/soak-30m.json`. Replace seconds with 7200/28800/86400 for 2/8/24 hours; these durations require their own execution. The server uses temporary data, not `mirror.db`. Stop it when finished. Raw media and transcripts are never captured by these scripts.
+
+The API accepts `localhost` and `127.0.0.1` Host headers by default. Configure `MIRROR_ALLOWED_HOSTS` explicitly for a trusted deployment hostname, alongside `MIRROR_ALLOWED_ORIGINS`. These checks do not provide user authentication or shared-kiosk isolation; those remain production gates. Keep the API bound to loopback for local development.
+
+## Phase 7 — presentation practice (historical validation)
 
 Upgrade the existing backend with `.\.venv\Scripts\python.exe -m alembic upgrade head`, restart it, and open **Presentation Coach** at [localhost:4091](http://localhost:4091). Migration 0005 extends presentation sessions and adds preferences/practice plans. No new mandatory dependency is required.
 

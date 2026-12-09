@@ -55,7 +55,8 @@ export function useTracking(videoRef: RefObject<HTMLVideoElement | null>, enable
       if (document.hidden || !video || video.readyState < 2 || !video.videoWidth || !ctx || socket?.readyState !== WebSocket.OPEN || socket.bufferedAmount > 0 || pendingId !== null || encoding || now - lastSent < 1000 / targetFps) return;
       const scale = Math.min(640 / video.videoWidth, 480 / video.videoHeight, 1);
       canvas.width = Math.round(video.videoWidth * scale); canvas.height = Math.round(video.videoHeight * scale);
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      try { ctx.drawImage(video, 0, 0, canvas.width, canvas.height); }
+      catch { update({error:'Camera frame unavailable. Restart the camera.',result:null});return; }
       encoding = true;
       const current = socket;
       canvas.toBlob(async (blob) => {
@@ -67,7 +68,8 @@ export function useTracking(videoRef: RefObject<HTMLVideoElement | null>, enable
           pendingId = frameId++; sentAt = lastSent = performance.now();
           const preferences=useMirror.getState();
           current.send(JSON.stringify({ coaching:preferences.coaching,hands:preferences.hands,type: 'frame', frame_id: pendingId, timestamp: sentAt, image: btoa(binary), segmentation }));
-        } finally { encoding = false; }
+        } catch { if(!disposed)update({error:'Camera frame encoding failed. Restart the camera.',result:null}); }
+        finally { encoding = false; }
       }, 'image/jpeg', 0.65);
     }, 16);
     return () => {

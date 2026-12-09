@@ -1,0 +1,105 @@
+# Files created and modified
+
+Source, tests, configuration and evidence generated in this QA run. Database migrations were not changed.
+
+```text
+ M .gitignore
+ M README.md
+ M backend/.env.example
+ M backend/app/core/config.py
+ M backend/app/main.py
+ M backend/app/services/outfits.py
+ M backend/app/services/presentation/sessions.py
+ M backend/app/services/virtual_tryon/jobs.py
+ M backend/requirements.txt
+ M backend/tests/test_ai_tryon.py
+ M backend/tests/test_api.py
+ M backend/tests/test_phase6.py
+ M backend/tests/test_presentation.py
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/src/components/clothing/ai-realistic-preview.tsx
+ M frontend/src/hooks/use-ai-try-on.ts
+ M frontend/src/hooks/use-session-recording.test.tsx
+ M frontend/src/hooks/use-session-recording.ts
+ M frontend/src/hooks/use-tracking.test.tsx
+ M frontend/src/hooks/use-tracking.ts
+ M frontend/src/services/assistant/speech.test.ts
+ M frontend/src/services/assistant/speech.ts
+ M frontend/src/services/comparison.test.ts
+ M frontend/src/services/comparison.ts
+ M frontend/src/services/outfit-storage.ts
+ M frontend/vitest.config.mts
+?? backend/requirements-dev.txt
+?? backend/scripts/qa_checks.py
+?? backend/scripts/qa_inventory.py
+?? backend/scripts/qa_load.py
+?? backend/scripts/qa_preimage.py
+?? backend/scripts/qa_resources.py
+?? backend/scripts/qa_server.py
+?? backend/scripts/qa_soak.py
+?? backend/tests/test_qa_boundaries.py
+?? frontend/e2e/camera.spec.ts
+?? frontend/e2e/mirror.spec.ts
+?? frontend/playwright.config.ts
+?? frontend/src/hooks/use-ai-try-on.test.tsx
+?? frontend/src/services/assistant/executor.test.ts
+?? frontend/src/services/outfit-storage.test.ts
+?? frontend/vitest.preimage.config.mts
+?? reports/testing/API_TEST_REPORT.md
+?? reports/testing/BUG_REPORT.md
+?? reports/testing/COVERAGE_REPORT.md
+?? reports/testing/FEATURE_TEST_REPORT.md
+?? reports/testing/FILES_CHANGED.md
+?? reports/testing/HARDWARE_VALIDATION.md
+?? reports/testing/PERFORMANCE_REPORT.md
+?? reports/testing/PRODUCTION_READINESS.md
+?? reports/testing/SECURITY_REPORT.md
+?? reports/testing/TEST_SUMMARY.md
+?? reports/testing/generate_reports.py
+?? reports/testing/raw/api-inventory.log
+?? reports/testing/raw/api-probe.json
+?? reports/testing/raw/backend-baseline.xml
+?? reports/testing/raw/backend-clean-install.xml
+?? reports/testing/raw/backend-coverage.json
+?? reports/testing/raw/backend-final.xml
+?? reports/testing/raw/backend-preimage.log
+?? reports/testing/raw/backend-preimage.xml
+?? reports/testing/raw/backend-resources.json
+?? reports/testing/raw/browser-artifacts/.last-run.json
+?? reports/testing/raw/checks.json
+?? reports/testing/raw/eslint.log
+?? reports/testing/raw/frontend-baseline.json
+?? reports/testing/raw/frontend-coverage/coverage-summary.json
+?? reports/testing/raw/frontend-final.json
+?? reports/testing/raw/frontend-preimage.json
+?? reports/testing/raw/frontend-preimage.log
+?? reports/testing/raw/hardware-current.json
+?? reports/testing/raw/http-load.json
+?? reports/testing/raw/inventory.json
+?? reports/testing/raw/landscape-standby.png
+?? reports/testing/raw/native-benchmark.json
+?? reports/testing/raw/npm-audit-baseline.json
+?? reports/testing/raw/npm-audit-final.json
+?? reports/testing/raw/npm-clean-install.log
+?? reports/testing/raw/playwright-dev.json
+?? reports/testing/raw/playwright.json
+?? reports/testing/raw/portrait-standby.png
+?? reports/testing/raw/production-build.log
+?? reports/testing/raw/providers-current.json
+?? reports/testing/raw/python-audit-final.json
+?? reports/testing/raw/python-audit.json
+?? reports/testing/raw/python-clean-audit.json
+?? reports/testing/raw/python-clean-install-final.log
+?? reports/testing/raw/python-clean-install.log
+?? reports/testing/raw/python-compile.log
+?? reports/testing/raw/python-correctness-lint.log
+?? reports/testing/raw/python-dependency-consistency.log
+?? reports/testing/raw/python-lint.json
+?? reports/testing/raw/soak-30m.json
+?? reports/testing/raw/soak-30m.progress.json
+?? reports/testing/raw/speech-providers-current.json
+?? reports/testing/raw/typescript.log
+?? reports/testing/test-matrix.json
+?? reports/testing/test-results.json
+```

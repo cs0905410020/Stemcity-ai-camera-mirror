@@ -39,12 +39,17 @@ class PresentationSessionService:
         if data.interview_id:
             from .interview import interviews
             session['questions']=interviews.get(data.interview_id)['answers']
-        session.update(status='completed',completed_at=datetime.now(timezone.utc).isoformat(),updated=time.monotonic())
-        report=ReportGenerationService().generate(session,data);session['report']=report
+        completed={**session,'status':'completed','completed_at':datetime.now(timezone.utc).isoformat(),'updated':time.monotonic()}
+        report=ReportGenerationService().generate(completed,data)
         if session['settings']['history']:
             report['persisted']=True
             stored={**report,'questions':[{**q,'response_text':q.get('response_text') if session['settings']['transcripts'] else None} for q in report['questions']]}
-            db.add(PresentationSession(public_id=key,session_type=report['session_type'],started_at=datetime.fromisoformat(report['started_at']),completed_at=datetime.fromisoformat(report['completed_at']),summary=stored));db.commit()
+            try:
+                db.add(PresentationSession(public_id=key,session_type=report['session_type'],started_at=datetime.fromisoformat(report['started_at']),completed_at=datetime.fromisoformat(report['completed_at']),summary=stored));db.commit()
+            except Exception:
+                db.rollback()
+                raise
+        session.update(completed,report=report)
         return report
     def report(self,key:str,db:Session)->dict:
         current=self.sessions.get(key)

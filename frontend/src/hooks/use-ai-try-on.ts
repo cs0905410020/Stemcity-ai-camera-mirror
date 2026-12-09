@@ -103,7 +103,7 @@ export function useAITryOn(video: RefObject<HTMLVideoElement | null>, renderer: 
     pollRef.current = poll;
     const generate = async (reuse = false) => {
         const s = useTryOnStore.getState();
-        if (s.aiBusy)
+        if (s.aiBusy || s.aiJob && !finished.has(s.aiJob.status))
             throw new Error('A generation is already running.');
         const available = s.providers.find(p => p.id === s.aiSettings.provider);
         if (!available?.available)

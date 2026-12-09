@@ -1,0 +1,340 @@
+[
+  {
+    "id": "API-GET-001",
+    "module": "API runtime",
+    "feature": "/api/v1/health",
+    "description": "/api/v1/health",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "dict"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.009952899999916553,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-002",
+    "module": "API runtime",
+    "feature": "/api/v1/system/status",
+    "description": "/api/v1/system/status",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "dict"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.004112199999326549,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-003",
+    "module": "API runtime",
+    "feature": "/api/v1/settings",
+    "description": "/api/v1/settings",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "dict"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.006450699999732024,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-004",
+    "module": "API runtime",
+    "feature": "/api/v1/clothing",
+    "description": "/api/v1/clothing",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.010165800000322633,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-005",
+    "module": "API runtime",
+    "feature": "/api/v1/clothing/categories",
+    "description": "/api/v1/clothing/categories",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.004993999999896914,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-006",
+    "module": "API runtime",
+    "feature": "/api/v1/hairstyles",
+    "description": "/api/v1/hairstyles",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.014754400000128953,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-007",
+    "module": "API runtime",
+    "feature": "/api/v1/grooming",
+    "description": "/api/v1/grooming",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.012163299999883748,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-008",
+    "module": "API runtime",
+    "feature": "/api/v1/eyewear",
+    "description": "/api/v1/eyewear",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.011098599999968428,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-009",
+    "module": "API runtime",
+    "feature": "/api/v1/accessories",
+    "description": "/api/v1/accessories",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.00961399999960122,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-010",
+    "module": "API runtime",
+    "feature": "/api/v1/outfits",
+    "description": "/api/v1/outfits",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.007081700000526325,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-011",
+    "module": "API runtime",
+    "feature": "/api/v1/comparisons",
+    "description": "/api/v1/comparisons",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.0068617000006270246,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-012",
+    "module": "API runtime",
+    "feature": "/api/v1/assistant/providers",
+    "description": "/api/v1/assistant/providers",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "dict"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.004466100000172446,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-013",
+    "module": "API runtime",
+    "feature": "/api/v1/assistant/settings",
+    "description": "/api/v1/assistant/settings",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "dict"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.00650119999954768,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-014",
+    "module": "API runtime",
+    "feature": "/api/v1/presentation/history",
+    "description": "/api/v1/presentation/history",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "dict"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.006785100000342936,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-015",
+    "module": "API runtime",
+    "feature": "/api/v1/presentation/sessions",
+    "description": "/api/v1/presentation/sessions",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.0041480999998384505,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-016",
+    "module": "API runtime",
+    "feature": "/api/v1/ai/providers",
+    "description": "/api/v1/ai/providers",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.15351000000009662,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-017",
+    "module": "API runtime",
+    "feature": "/api/v1/ai/models",
+    "description": "/api/v1/ai/models",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "list"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.005552499999794236,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-GET-018",
+    "module": "API runtime",
+    "feature": "/api/v1/ai/hardware",
+    "description": "/api/v1/ai/hardware",
+    "expected": "HTTP 200 with decodable JSON",
+    "actual": {
+      "http_status": 200,
+      "type": "dict"
+    },
+    "status": "Passed",
+    "duration_seconds": 0.004861000000346394,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "API-ASSETS-001",
+    "module": "API runtime",
+    "feature": "Every seeded catalogue asset is available with nosniff",
+    "description": "Every seeded catalogue asset is available with nosniff",
+    "expected": "All local catalogue media paths HTTP 200",
+    "actual": {
+      "verified_asset_paths": 77
+    },
+    "status": "Passed",
+    "duration_seconds": 0.7390348999997514,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  },
+  {
+    "id": "SEC-HOST-HTTP",
+    "module": "API runtime",
+    "feature": "Untrusted authority rejected on private read",
+    "description": "Untrusted authority rejected on private read",
+    "expected": "HTTP 400",
+    "actual": {
+      "http_status": 400
+    },
+    "status": "Passed",
+    "duration_seconds": 0.0031014999995022663,
+    "severity": null,
+    "error_details": null,
+    "fix_reference": null,
+    "retest_result": null
+  }
+]

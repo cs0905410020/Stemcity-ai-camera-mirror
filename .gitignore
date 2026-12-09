@@ -11,6 +11,8 @@ backend/models/*.task
 frontend/coverage/
 frontend/node_modules/
 *.tsbuildinfo
+.coverage
+reports/testing/.clean-install/
 /.idea
 .runtime/
 .venv-ai/

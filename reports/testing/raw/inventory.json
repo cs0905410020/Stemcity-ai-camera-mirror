@@ -1,0 +1,1366 @@
+{
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.8 (tags/v3.11.8:db85d51, Feb  6 2024, 22:03:32) [MSC v.1937 64 bit (AMD64)]",
+  "packages": {
+    "fastapi": "0.165.2",
+    "starlette": "1.10.0",
+    "uvicorn": "0.56.0",
+    "mediapipe": "0.10.35",
+    "opencv-contrib-python": "4.14.0.94",
+    "numpy": "2.4.6",
+    "sqlalchemy": "2.1.10",
+    "pydantic": "2.14.4",
+    "pytest": "9.2.0"
+  },
+  "pages": [
+    "frontend\\src\\app\\page.tsx"
+  ],
+  "frontend_modules": {
+    "frontend\\src\\app\\layout.tsx": [
+      "metadata"
+    ],
+    "frontend\\src\\app\\page.tsx": [],
+    "frontend\\src\\components\\assistant\\microphone-check.tsx": [
+      "MicrophoneCheck"
+    ],
+    "frontend\\src\\components\\assistant\\speech-provider-status.tsx": [
+      "SpeechProviderStatus"
+    ],
+    "frontend\\src\\components\\assistant\\voice-assistant.tsx": [
+      "VoiceAssistant"
+    ],
+    "frontend\\src\\components\\camera\\mirror-stage.tsx": [
+      "MirrorStage"
+    ],
+    "frontend\\src\\components\\camera\\tracking-overlay.tsx": [
+      "TrackingOverlay"
+    ],
+    "frontend\\src\\components\\clothing\\ai-realistic-preview.tsx": [
+      "TryOnModeSelector",
+      "HardwareCompatibilityPanel",
+      "AIProviderSettings",
+      "GarmentUploadPanel",
+      "GarmentSizeSelector",
+      "InferenceJobProgress",
+      "AIResultViewer",
+      "AIRealisticPreview",
+      "AIComparisonPanel",
+      "ClothingLayers"
+    ],
+    "frontend\\src\\components\\clothing\\capture-preview.tsx": [
+      "CapturePreview"
+    ],
+    "frontend\\src\\components\\clothing\\clothing-catalogue.tsx": [
+      "ClothingSelector",
+      "ClothingCatalogue"
+    ],
+    "frontend\\src\\components\\clothing\\customization.tsx": [
+      "ColorPicker",
+      "PatternSelector",
+      "GarmentAdjustmentControls"
+    ],
+    "frontend\\src\\components\\clothing\\virtual-overlay.tsx": [
+      "VirtualOverlay"
+    ],
+    "frontend\\src\\components\\common\\toggle.tsx": [
+      "Toggle"
+    ],
+    "frontend\\src\\components\\comparison\\comparison-toolbar.tsx": [
+      "ComparisonToolbar"
+    ],
+    "frontend\\src\\components\\comparison\\outfit-comparison.tsx": [
+      "BeforeAfterSlider",
+      "OutfitComparison"
+    ],
+    "frontend\\src\\components\\comparison\\outfit-gallery.tsx": [
+      "OutfitCard",
+      "OutfitGallery",
+      "FavoriteLooks"
+    ],
+    "frontend\\src\\components\\feedback\\body-position-guide.tsx": [
+      "BodyPositionGuide"
+    ],
+    "frontend\\src\\components\\feedback\\mirror-diagnostics.tsx": [
+      "MirrorDiagnostics"
+    ],
+    "frontend\\src\\components\\feedback\\tracking-card.tsx": [
+      "TrackingCard"
+    ],
+    "frontend\\src\\components\\feedback\\webcam-validation-panel.tsx": [
+      "WebcamValidationPanel"
+    ],
+    "frontend\\src\\components\\grooming\\asset-catalogue.tsx": [
+      "AssetSelector",
+      "AssetCatalogue"
+    ],
+    "frontend\\src\\components\\grooming\\asset-customization-panel.tsx": [
+      "AssetCustomizationPanel"
+    ],
+    "frontend\\src\\components\\mirror\\mirror-settings.tsx": [
+      "MirrorSettings"
+    ],
+    "frontend\\src\\components\\mirror\\mirror-toolbar.tsx": [
+      "MirrorToolbar"
+    ],
+    "frontend\\src\\components\\mirror\\mirror.tsx": [
+      "Mirror"
+    ],
+    "frontend\\src\\components\\mirror\\selected-items-toolbar.tsx": [
+      "SelectedItemsToolbar"
+    ],
+    "frontend\\src\\components\\presentation\\live-coaching.tsx": [
+      "PresentationTimer",
+      "LiveCoachingPanel",
+      "SpeechMetrics",
+      "TeleprompterControls",
+      "Teleprompter",
+      "PresentationStage"
+    ],
+    "frontend\\src\\components\\presentation\\performance-history.tsx": [
+      "PerformanceHistory"
+    ],
+    "frontend\\src\\components\\presentation\\practice-report.tsx": [
+      "ProgressChart",
+      "PracticeScore",
+      "PracticePlan",
+      "PresentationReport"
+    ],
+    "frontend\\src\\components\\presentation\\practice-setup.tsx": [
+      "PracticeSessionSetup",
+      "EyeContactCalibration"
+    ],
+    "frontend\\src\\components\\presentation\\presentation-coach.tsx": [
+      "MockInterview",
+      "SessionRecordingControls",
+      "PresentationCoach"
+    ],
+    "frontend\\src\\hooks\\use-ai-try-on.ts": [
+      "useAITryOn"
+    ],
+    "frontend\\src\\hooks\\use-asset-catalogue.ts": [
+      "ensureAssetCatalogue",
+      "useAssetCatalogue"
+    ],
+    "frontend\\src\\hooks\\use-assistant-context.ts": [
+      "assistantContext",
+      "backendContext",
+      "useAssistantContext"
+    ],
+    "frontend\\src\\hooks\\use-camera-diagnostics.ts": [
+      "ProcessMetrics",
+      "CameraDiagnostics",
+      "useCameraDiagnostics"
+    ],
+    "frontend\\src\\hooks\\use-camera.ts": [
+      "cameraError",
+      "useCamera"
+    ],
+    "frontend\\src\\hooks\\use-face-anchors.ts": [
+      "useFaceAnchors"
+    ],
+    "frontend\\src\\hooks\\use-garment-transform.ts": [
+      "useGarmentTransform"
+    ],
+    "frontend\\src\\hooks\\use-landmark-smoothing.ts": [
+      "useLandmarkSmoothing"
+    ],
+    "frontend\\src\\hooks\\use-live-comparison.ts": [
+      "useLiveComparison"
+    ],
+    "frontend\\src\\hooks\\use-mirror-capture.ts": [
+      "canvasBlob",
+      "useMirrorCapture"
+    ],
+    "frontend\\src\\hooks\\use-mirror-commands.ts": [
+      "useMirrorCommands"
+    ],
+    "frontend\\src\\hooks\\use-mock-interview.ts": [
+      "InterviewView",
+      "useMockInterview"
+    ],
+    "frontend\\src\\hooks\\use-outfit-capture.ts": [
+      "useOutfitCapture"
+    ],
+    "frontend\\src\\hooks\\use-outfit-comparison.ts": [
+      "useOutfitComparison"
+    ],
+    "frontend\\src\\hooks\\use-overlay-transform.ts": [
+      "useOverlayTransform"
+    ],
+    "frontend\\src\\hooks\\use-presentation-audio.ts": [
+      "useAudioAnalysis"
+    ],
+    "frontend\\src\\hooks\\use-presentation-session.ts": [
+      "usePresentationSession"
+    ],
+    "frontend\\src\\hooks\\use-saved-outfits.ts": [],
+    "frontend\\src\\hooks\\use-session-recording.ts": [
+      "RecordingMode",
+      "useSessionRecording"
+    ],
+    "frontend\\src\\hooks\\use-teleprompter.ts": [
+      "useTeleprompter"
+    ],
+    "frontend\\src\\hooks\\use-tracking.ts": [
+      "useTracking"
+    ],
+    "frontend\\src\\hooks\\use-virtual-overlay.ts": [
+      "useVirtualOverlay"
+    ],
+    "frontend\\src\\hooks\\use-virtual-try-on.ts": [
+      "useVirtualTryOn"
+    ],
+    "frontend\\src\\hooks\\use-voice-assistant.ts": [
+      "useVoiceAssistant"
+    ],
+    "frontend\\src\\services\\ai-commands.ts": [
+      "executeAICommand"
+    ],
+    "frontend\\src\\services\\ai.ts": [
+      "mirrorSession",
+      "aiRequest",
+      "aiImage",
+      "canvasBlob",
+      "blobData",
+      "downloadAI"
+    ],
+    "frontend\\src\\services\\api.ts": [
+      "API_URL",
+      "WS_URL",
+      "Preferences",
+      "api"
+    ],
+    "frontend\\src\\services\\clothing.ts": [
+      "assetUrl",
+      "fetchClothing",
+      "configureGarment"
+    ],
+    "frontend\\src\\services\\comparison.ts": [
+      "imageFromUrl",
+      "containImage",
+      "exportComparison"
+    ],
+    "frontend\\src\\services\\diagnostics.ts": [
+      "diagnosticMeasurements"
+    ],
+    "frontend\\src\\services\\look-configuration.ts": [
+      "currentLook",
+      "applyLook"
+    ],
+    "frontend\\src\\services\\outfit-storage.ts": [
+      "persistLook",
+      "loadPersistentLooks",
+      "deletePersistentLook"
+    ],
+    "frontend\\src\\services\\webcam-validation.ts": [
+      "VALIDATION_CHECKS",
+      "CheckId",
+      "CheckStatus",
+      "ValidationEntry",
+      "ValidationReport",
+      "createValidationReport",
+      "recordValidation",
+      "validationSummary",
+      "parseValidationReport"
+    ],
+    "frontend\\src\\services\\assistant\\executor.ts": [
+      "colorHex",
+      "recommendations",
+      "MirrorCommandExecutor"
+    ],
+    "frontend\\src\\services\\assistant\\intent.ts": [
+      "normalizeCommand",
+      "validateAction",
+      "IntentResult",
+      "recognizeIntent"
+    ],
+    "frontend\\src\\services\\assistant\\microphone-session.ts": [
+      "cancelMicrophone",
+      "acquireMicrophone"
+    ],
+    "frontend\\src\\services\\assistant\\recommendation.ts": [
+      "Recommendation",
+      "recommendOutfit"
+    ],
+    "frontend\\src\\services\\assistant\\response.ts": [
+      "conversationalResponse"
+    ],
+    "frontend\\src\\services\\assistant\\speech.ts": [
+      "SpeechToTextProvider",
+      "TextToSpeechProvider",
+      "BrowserSpeechToText",
+      "pcmWav",
+      "transcribeAudio",
+      "WhisperSpeechToText",
+      "BrowserTextToSpeech",
+      "LocalTextToSpeech"
+    ],
+    "frontend\\src\\services\\presentation\\audio.ts": [
+      "audioMeasurement",
+      "AudioAnalysisService"
+    ],
+    "frontend\\src\\services\\presentation\\calibration.ts": [
+      "FaceCalibrationService",
+      "gazeDirection"
+    ],
+    "frontend\\src\\services\\presentation\\commands.ts": [
+      "executePracticeCommand"
+    ],
+    "frontend\\src\\services\\presentation\\export.ts": [
+      "escapeHtml",
+      "reportHtml",
+      "downloadData",
+      "exportReport"
+    ],
+    "frontend\\src\\services\\presentation\\metrics.ts": [
+      "PresentationMetricsService"
+    ],
+    "frontend\\src\\services\\presentation\\speech-analysis.ts": [
+      "DEFAULT_FILLERS",
+      "SpeechSummary",
+      "analyzeSpeech",
+      "wordsPerMinute"
+    ],
+    "frontend\\src\\services\\presentation\\teleprompter.ts": [
+      "scriptMatch"
+    ],
+    "frontend\\src\\services\\rendering\\enhanced-warp.ts": [
+      "bodyMeshPoint",
+      "drawEnhancedGarment"
+    ],
+    "frontend\\src\\services\\rendering\\face-overlay-renderer.ts": [
+      "FaceTools",
+      "RenderLayer",
+      "FaceOverlayRenderer"
+    ],
+    "frontend\\src\\services\\rendering\\garment-renderer.ts": [
+      "paintPattern",
+      "GarmentRenderer"
+    ],
+    "frontend\\src\\services\\rendering\\live-comparison-renderer.ts": [
+      "LiveSide",
+      "LiveComparisonRenderer"
+    ],
+    "frontend\\src\\services\\rendering\\look-source.ts": [
+      "RenderSource",
+      "currentRenderSource",
+      "savedRenderSource"
+    ],
+    "frontend\\src\\services\\rendering\\virtual-overlay-renderer.ts": [
+      "VirtualOverlayRenderer"
+    ],
+    "frontend\\src\\stores\\assistant.ts": [
+      "useAssistantStore"
+    ],
+    "frontend\\src\\stores\\mirror.ts": [
+      "useMirror"
+    ],
+    "frontend\\src\\stores\\outfits.ts": [
+      "useOutfitStore"
+    ],
+    "frontend\\src\\stores\\overlays.ts": [
+      "defaultOverlayConfiguration",
+      "useOverlayStore"
+    ],
+    "frontend\\src\\stores\\presentation.ts": [
+      "usePresentationStore"
+    ],
+    "frontend\\src\\stores\\tryon.ts": [
+      "defaultConfiguration",
+      "useTryOnStore"
+    ],
+    "frontend\\src\\types\\ai.ts": [
+      "TryOnMode",
+      "AIProvider",
+      "AICategory",
+      "AISettings",
+      "ProviderStatus",
+      "HardwareReport",
+      "QualityReport",
+      "UploadedGarment",
+      "JobStatus",
+      "InferenceJob",
+      "AIResult"
+    ],
+    "frontend\\src\\types\\assets.ts": [
+      "AssetKind",
+      "OverlaySlot",
+      "OverlayAsset",
+      "OverlayConfiguration",
+      "SelectedOverlay",
+      "MirrorMode",
+      "HAIR_COLORS"
+    ],
+    "frontend\\src\\types\\assistant.ts": [
+      "COMMANDS",
+      "Intent",
+      "MirrorAction",
+      "ConversationContext",
+      "AssistantSettings",
+      "DEFAULT_ASSISTANT_SETTINGS",
+      "AssistantMessage",
+      "CommandPorts"
+    ],
+    "frontend\\src\\types\\clothing.ts": [
+      "Category",
+      "Point",
+      "GarmentAnchors",
+      "ClothingItem",
+      "GarmentConfiguration",
+      "COLORS",
+      "CATEGORY_LABELS"
+    ],
+    "frontend\\src\\types\\outfits.ts": [
+      "LookSelection",
+      "SavedLook",
+      "ComparisonMode"
+    ],
+    "frontend\\src\\types\\presentation.ts": [
+      "PRACTICE_CATEGORIES",
+      "EXERCISES",
+      "CoachTab",
+      "Goal",
+      "DEFAULT_GOALS",
+      "PracticeSettings",
+      "DEFAULT_PRACTICE",
+      "CoachTargets",
+      "DEFAULT_TARGETS",
+      "Calibration",
+      "CoachingFrame",
+      "Metric",
+      "GazeDirection",
+      "AudioSample",
+      "PracticeEnd",
+      "PresentationReport"
+    ],
+    "frontend\\src\\types\\snapshot.ts": [
+      "LookSnapshot"
+    ],
+    "frontend\\src\\types\\tracking.ts": [
+      "Landmark",
+      "ModelStatus",
+      "TrackingResult",
+      "ConnectionStatus"
+    ],
+    "frontend\\src\\utils\\face-anchors.ts": [
+      "FaceAnchors",
+      "FacialAnchorEngine",
+      "facialAnchorEngine"
+    ],
+    "frontend\\src\\utils\\face-fixtures.ts": [
+      "faceFixture",
+      "overlayFixture"
+    ],
+    "frontend\\src\\utils\\garment-transform.ts": [
+      "GarmentTransform",
+      "usable",
+      "garmentTransform",
+      "interpolateTransform",
+      "bodyGuidance"
+    ],
+    "frontend\\src\\utils\\geometry.ts": [
+      "project",
+      "POSE_CONNECTIONS"
+    ],
+    "frontend\\src\\utils\\overlay-transform.ts": [
+      "Quad",
+      "OverlayTransformEngine",
+      "overlayTransformEngine",
+      "interpolateQuad"
+    ],
+    "frontend\\src\\utils\\perspective.ts": [
+      "homography",
+      "drawTriangle"
+    ],
+    "frontend\\src\\utils\\smoothing.ts": [
+      "LandmarkSmoother"
+    ],
+    "frontend\\src\\utils\\test-fixtures.ts": [
+      "garment",
+      "configuration",
+      "torso",
+      "result"
+    ]
+  },
+  "backend_modules": {
+    "backend\\app\\main.py": [
+      "lifespan"
+    ],
+    "backend\\app\\__init__.py": [],
+    "backend\\app\\api\\routes\\ai.py": [
+      "private_preferences",
+      "session_key",
+      "get_hardware",
+      "providers",
+      "models",
+      "model",
+      "get_settings",
+      "put_settings",
+      "validate",
+      "garment_view",
+      "upload",
+      "preprocess",
+      "get_garment",
+      "delete_garment",
+      "catalogue_image",
+      "generate",
+      "job",
+      "cancel",
+      "result",
+      "delete",
+      "clear_session",
+      "size_chart"
+    ],
+    "backend\\app\\api\\routes\\assets.py": [
+      "register"
+    ],
+    "backend\\app\\api\\routes\\assistant.py": [
+      "preferences",
+      "providers",
+      "read_settings",
+      "update_settings",
+      "command",
+      "recommend",
+      "chat",
+      "clear_session",
+      "SynthesisRequest"
+    ],
+    "backend\\app\\api\\routes\\clothing.py": [
+      "catalogue",
+      "categories",
+      "clothing",
+      "clothing_item",
+      "configure"
+    ],
+    "backend\\app\\api\\routes\\outfits.py": [
+      "OutfitWrite",
+      "OutfitPatch",
+      "ComparisonWrite",
+      "outfit_service",
+      "comparison_service",
+      "list_outfits",
+      "create_outfit",
+      "get_outfit",
+      "patch_outfit",
+      "delete_outfit",
+      "list_comparisons",
+      "create_comparison",
+      "get_comparison",
+      "delete_comparison"
+    ],
+    "backend\\app\\api\\routes\\presentation.py": [
+      "start",
+      "pause",
+      "resume",
+      "end",
+      "list_sessions",
+      "report",
+      "get_session",
+      "delete_session",
+      "stored_history",
+      "history",
+      "trends",
+      "SettingsWrite",
+      "settings",
+      "put_settings",
+      "goals",
+      "put_goals",
+      "interview_start",
+      "answer",
+      "next_question",
+      "interview_end",
+      "PlanRequest",
+      "plan",
+      "plans",
+      "PlanProgress",
+      "progress",
+      "delete_plan",
+      "AnalysisRequest",
+      "analyze"
+    ],
+    "backend\\app\\api\\routes\\system.py": [
+      "system_metrics",
+      "Health",
+      "MirrorPreferences",
+      "health",
+      "system_status",
+      "get_settings",
+      "put_settings"
+    ],
+    "backend\\app\\api\\websocket\\tracking.py": [
+      "tracking_socket"
+    ],
+    "backend\\app\\core\\assets.py": [
+      "SafeAssetFiles"
+    ],
+    "backend\\app\\core\\config.py": [
+      "Settings"
+    ],
+    "backend\\app\\core\\request_limits.py": [
+      "RequestLimits"
+    ],
+    "backend\\app\\core\\security.py": [
+      "allowed_websocket_origin"
+    ],
+    "backend\\app\\core\\worker_guard.py": [
+      "WorkerRequestGuard"
+    ],
+    "backend\\app\\database\\base.py": [
+      "Base",
+      "get_db"
+    ],
+    "backend\\app\\models\\entities.py": [
+      "ClothingItem",
+      "ClothingVariant",
+      "AssetMetadata",
+      "Hairstyle",
+      "Accessory",
+      "GroomingItem",
+      "Eyewear",
+      "AssetVariant",
+      "MirrorSettings",
+      "PresentationSession",
+      "PresentationFeedback",
+      "SavedOutfit",
+      "OutfitComparison",
+      "AssistantSettings",
+      "AssistantSession",
+      "PresentationSettings",
+      "PresentationPracticePlan",
+      "GarmentSizeChart"
+    ],
+    "backend\\app\\repositories\\settings.py": [
+      "read_settings",
+      "save_settings"
+    ],
+    "backend\\app\\schemas\\ai.py": [
+      "StrictModel",
+      "AISettings",
+      "SettingsWrite",
+      "ImageInput",
+      "GarmentUpload",
+      "PreprocessRequest",
+      "GenerateRequest",
+      "JobView"
+    ],
+    "backend\\app\\schemas\\assets.py": [
+      "validate_asset_path",
+      "AnchorConfiguration",
+      "TransformConfiguration",
+      "RenderingConfiguration",
+      "AssetResponse",
+      "OverlayConfiguration",
+      "ConfiguredOverlay"
+    ],
+    "backend\\app\\schemas\\assistant.py": [
+      "Parameters",
+      "MirrorAction",
+      "LookConfiguration",
+      "AssistantContext",
+      "ChatRequest",
+      "AssistantSettingsSchema",
+      "SettingsUpdate"
+    ],
+    "backend\\app\\schemas\\clothing.py": [
+      "Category",
+      "Point",
+      "Offset",
+      "GarmentAnchors",
+      "ClothingResponse",
+      "GarmentConfiguration",
+      "ConfiguredGarment"
+    ],
+    "backend\\app\\schemas\\presentation.py": [
+      "Goal",
+      "default_goals",
+      "PracticeSettings",
+      "Metric",
+      "SessionEnd",
+      "InterviewStart",
+      "GeneratedQuestion",
+      "GeneratedQuestions",
+      "InterviewAnswer",
+      "Identifier"
+    ],
+    "backend\\app\\schemas\\tracking.py": [
+      "Frame",
+      "Landmark",
+      "ModelStatus",
+      "SegmentationMask",
+      "GazeEstimate",
+      "PostureMeasurement",
+      "WristPosition",
+      "GestureMeasurement",
+      "CoachingMeasurements",
+      "TrackingResult"
+    ],
+    "backend\\app\\services\\hand_tracking.py": [
+      "HandTrackingService"
+    ],
+    "backend\\app\\services\\metrics.py": [
+      "ProcessMetrics"
+    ],
+    "backend\\app\\services\\outfits.py": [
+      "require_record",
+      "OutfitService",
+      "ComparisonService"
+    ],
+    "backend\\app\\services\\tracking.py": [
+      "jpeg_dimensions",
+      "TrackingService"
+    ],
+    "backend\\app\\services\\assets\\catalogue.py": [
+      "AssetCatalogueService",
+      "HairstyleService",
+      "GroomingService",
+      "EyewearService",
+      "AccessoryService"
+    ],
+    "backend\\app\\services\\assistant\\conversation.py": [
+      "ConversationContextService"
+    ],
+    "backend\\app\\services\\assistant\\intent.py": [
+      "normalize",
+      "IntentRecognitionService"
+    ],
+    "backend\\app\\services\\assistant\\providers.py": [
+      "LLMProvider",
+      "SpeechToTextProvider",
+      "TextToSpeechProvider",
+      "LLMProviderService",
+      "SpeechRecognitionService",
+      "SpeechSynthesisService"
+    ],
+    "backend\\app\\services\\assistant\\recommendation.py": [
+      "OutfitRecommendationService"
+    ],
+    "backend\\app\\services\\body_tracking\\primary.py": [
+      "torso_center",
+      "PrimaryPersonSelector"
+    ],
+    "backend\\app\\services\\body_tracking\\service.py": [
+      "BodyTrackingService"
+    ],
+    "backend\\app\\services\\face_tracking\\geometry.py": [
+      "FaceGeometryService"
+    ],
+    "backend\\app\\services\\face_tracking\\service.py": [
+      "FaceTrackingService"
+    ],
+    "backend\\app\\services\\presentation\\head.py": [
+      "HeadOrientationService"
+    ],
+    "backend\\app\\services\\presentation\\interview.py": [
+      "InterviewService"
+    ],
+    "backend\\app\\services\\presentation\\measurements.py": [
+      "visible",
+      "GazeEstimationService",
+      "PostureAnalysisService",
+      "GestureAnalysisService"
+    ],
+    "backend\\app\\services\\presentation\\reports.py": [
+      "PracticeScoreService",
+      "ReportGenerationService"
+    ],
+    "backend\\app\\services\\presentation\\sessions.py": [
+      "PresentationSessionService"
+    ],
+    "backend\\app\\services\\virtual_tryon\\catalogue.py": [
+      "ClothingCatalogueService",
+      "GarmentConfigurationService"
+    ],
+    "backend\\app\\services\\virtual_tryon\\hardware.py": [
+      "HardwareDetectionService"
+    ],
+    "backend\\app\\services\\virtual_tryon\\images.py": [
+      "fail",
+      "decode_image",
+      "png",
+      "ImageQualityService",
+      "GarmentPreprocessingService"
+    ],
+    "backend\\app\\services\\virtual_tryon\\jobs.py": [
+      "now",
+      "TemporaryAssetService",
+      "InferenceJobManager"
+    ],
+    "backend\\app\\services\\virtual_tryon\\providers.py": [
+      "VirtualTryOnProvider",
+      "LandmarkTryOnProvider",
+      "EnhancedWarpingProvider",
+      "LocalAITryOnProvider",
+      "RemoteAITryOnProvider",
+      "ExternalAPITryOnProvider",
+      "provider"
+    ],
+    "backend\\app\\services\\virtual_tryon\\registry.py": [
+      "AIModelRegistry"
+    ],
+    "backend\\app\\services\\virtual_tryon\\segmentation.py": [
+      "HumanSegmentationService",
+      "HumanParsingService",
+      "AIGroomingProvider",
+      "ExperimentalVideoTryOn"
+    ],
+    "backend\\app\\services\\virtual_tryon\\service.py": [
+      "VirtualTryOnService"
+    ]
+  },
+  "tables": [
+    "clothing_items",
+    "clothing_variants",
+    "hairstyles",
+    "accessories",
+    "grooming_items",
+    "eyewear",
+    "asset_variants",
+    "mirror_settings",
+    "presentation_sessions",
+    "presentation_feedback",
+    "saved_outfits",
+    "outfit_comparisons",
+    "assistant_settings",
+    "assistant_sessions",
+    "presentation_settings",
+    "presentation_practice_plans",
+    "garment_size_charts"
+  ],
+  "routes": [
+    {
+      "path": "/api/v1/system/metrics",
+      "methods": [
+        "GET"
+      ],
+      "name": "system_metrics_api_v1_system_metrics_get"
+    },
+    {
+      "path": "/api/v1/health",
+      "methods": [
+        "GET"
+      ],
+      "name": "health_api_v1_health_get"
+    },
+    {
+      "path": "/api/v1/system/status",
+      "methods": [
+        "GET"
+      ],
+      "name": "system_status_api_v1_system_status_get"
+    },
+    {
+      "path": "/api/v1/settings",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_settings_api_v1_settings_get"
+    },
+    {
+      "path": "/api/v1/settings",
+      "methods": [
+        "PUT"
+      ],
+      "name": "put_settings_api_v1_settings_put"
+    },
+    {
+      "path": "/api/v1/clothing/categories",
+      "methods": [
+        "GET"
+      ],
+      "name": "categories_api_v1_clothing_categories_get"
+    },
+    {
+      "path": "/api/v1/clothing",
+      "methods": [
+        "GET"
+      ],
+      "name": "clothing_api_v1_clothing_get"
+    },
+    {
+      "path": "/api/v1/clothing/{item_id}",
+      "methods": [
+        "GET"
+      ],
+      "name": "clothing_item_api_v1_clothing__item_id__get"
+    },
+    {
+      "path": "/api/v1/tryon/configure",
+      "methods": [
+        "POST"
+      ],
+      "name": "configure_api_v1_tryon_configure_post"
+    },
+    {
+      "path": "/api/v1/hairstyles",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_hairstyles_api_v1_hairstyles_get"
+    },
+    {
+      "path": "/api/v1/hairstyles/{item_id}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_hairstyles_api_v1_hairstyles__item_id__get"
+    },
+    {
+      "path": "/api/v1/grooming",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_grooming_api_v1_grooming_get"
+    },
+    {
+      "path": "/api/v1/grooming/{item_id}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_grooming_api_v1_grooming__item_id__get"
+    },
+    {
+      "path": "/api/v1/eyewear",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_eyewear_api_v1_eyewear_get"
+    },
+    {
+      "path": "/api/v1/eyewear/{item_id}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_eyewear_api_v1_eyewear__item_id__get"
+    },
+    {
+      "path": "/api/v1/accessories",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_accessories_api_v1_accessories_get"
+    },
+    {
+      "path": "/api/v1/accessories/{item_id}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_accessories_api_v1_accessories__item_id__get"
+    },
+    {
+      "path": "/api/v1/outfits",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_outfits_api_v1_outfits_get"
+    },
+    {
+      "path": "/api/v1/outfits",
+      "methods": [
+        "POST"
+      ],
+      "name": "create_outfit_api_v1_outfits_post"
+    },
+    {
+      "path": "/api/v1/outfits/{item_id}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_outfit_api_v1_outfits__item_id__get"
+    },
+    {
+      "path": "/api/v1/outfits/{item_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "name": "patch_outfit_api_v1_outfits__item_id__patch"
+    },
+    {
+      "path": "/api/v1/outfits/{item_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_outfit_api_v1_outfits__item_id__delete"
+    },
+    {
+      "path": "/api/v1/comparisons",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_comparisons_api_v1_comparisons_get"
+    },
+    {
+      "path": "/api/v1/comparisons",
+      "methods": [
+        "POST"
+      ],
+      "name": "create_comparison_api_v1_comparisons_post"
+    },
+    {
+      "path": "/api/v1/comparisons/{item_id}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_comparison_api_v1_comparisons__item_id__get"
+    },
+    {
+      "path": "/api/v1/comparisons/{item_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_comparison_api_v1_comparisons__item_id__delete"
+    },
+    {
+      "path": "/api/v1/assistant/providers",
+      "methods": [
+        "GET"
+      ],
+      "name": "providers_api_v1_assistant_providers_get"
+    },
+    {
+      "path": "/api/v1/assistant/settings",
+      "methods": [
+        "GET"
+      ],
+      "name": "read_settings_api_v1_assistant_settings_get"
+    },
+    {
+      "path": "/api/v1/assistant/settings",
+      "methods": [
+        "PUT"
+      ],
+      "name": "update_settings_api_v1_assistant_settings_put"
+    },
+    {
+      "path": "/api/v1/assistant/command",
+      "methods": [
+        "POST"
+      ],
+      "name": "command_api_v1_assistant_command_post"
+    },
+    {
+      "path": "/api/v1/assistant/recommend",
+      "methods": [
+        "POST"
+      ],
+      "name": "recommend_api_v1_assistant_recommend_post"
+    },
+    {
+      "path": "/api/v1/assistant/chat",
+      "methods": [
+        "POST"
+      ],
+      "name": "chat_api_v1_assistant_chat_post"
+    },
+    {
+      "path": "/api/v1/assistant/sessions/{session_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "clear_session_api_v1_assistant_sessions__session_id__delete"
+    },
+    {
+      "path": "/api/v1/presentation/session/start",
+      "methods": [
+        "POST"
+      ],
+      "name": "start_api_v1_presentation_session_start_post"
+    },
+    {
+      "path": "/api/v1/presentation/session/{key}/pause",
+      "methods": [
+        "POST"
+      ],
+      "name": "pause_api_v1_presentation_session__key__pause_post"
+    },
+    {
+      "path": "/api/v1/presentation/session/{key}/resume",
+      "methods": [
+        "POST"
+      ],
+      "name": "resume_api_v1_presentation_session__key__resume_post"
+    },
+    {
+      "path": "/api/v1/presentation/session/{key}/end",
+      "methods": [
+        "POST"
+      ],
+      "name": "end_api_v1_presentation_session__key__end_post"
+    },
+    {
+      "path": "/api/v1/presentation/sessions",
+      "methods": [
+        "GET"
+      ],
+      "name": "list_sessions_api_v1_presentation_sessions_get"
+    },
+    {
+      "path": "/api/v1/presentation/session/{key}/report",
+      "methods": [
+        "GET"
+      ],
+      "name": "report_api_v1_presentation_session__key__report_get"
+    },
+    {
+      "path": "/api/v1/presentation/session/{key}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_session_api_v1_presentation_session__key__get"
+    },
+    {
+      "path": "/api/v1/presentation/session/{key}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_session_api_v1_presentation_session__key__delete"
+    },
+    {
+      "path": "/api/v1/presentation/history",
+      "methods": [
+        "GET"
+      ],
+      "name": "history_api_v1_presentation_history_get"
+    },
+    {
+      "path": "/api/v1/presentation/trends",
+      "methods": [
+        "GET"
+      ],
+      "name": "trends_api_v1_presentation_trends_get"
+    },
+    {
+      "path": "/api/v1/presentation/settings",
+      "methods": [
+        "GET"
+      ],
+      "name": "settings_api_v1_presentation_settings_get"
+    },
+    {
+      "path": "/api/v1/presentation/settings",
+      "methods": [
+        "PUT"
+      ],
+      "name": "put_settings_api_v1_presentation_settings_put"
+    },
+    {
+      "path": "/api/v1/presentation/goals",
+      "methods": [
+        "GET"
+      ],
+      "name": "goals_api_v1_presentation_goals_get"
+    },
+    {
+      "path": "/api/v1/presentation/goals",
+      "methods": [
+        "PUT"
+      ],
+      "name": "put_goals_api_v1_presentation_goals_put"
+    },
+    {
+      "path": "/api/v1/presentation/interview/start",
+      "methods": [
+        "POST"
+      ],
+      "name": "interview_start_api_v1_presentation_interview_start_post"
+    },
+    {
+      "path": "/api/v1/presentation/interview/answer",
+      "methods": [
+        "POST"
+      ],
+      "name": "answer_api_v1_presentation_interview_answer_post"
+    },
+    {
+      "path": "/api/v1/presentation/interview/next-question",
+      "methods": [
+        "POST"
+      ],
+      "name": "next_question_api_v1_presentation_interview_next_question_post"
+    },
+    {
+      "path": "/api/v1/presentation/interview/end",
+      "methods": [
+        "POST"
+      ],
+      "name": "interview_end_api_v1_presentation_interview_end_post"
+    },
+    {
+      "path": "/api/v1/presentation/practice-plan",
+      "methods": [
+        "POST"
+      ],
+      "name": "plan_api_v1_presentation_practice_plan_post"
+    },
+    {
+      "path": "/api/v1/presentation/practice-plans",
+      "methods": [
+        "GET"
+      ],
+      "name": "plans_api_v1_presentation_practice_plans_get"
+    },
+    {
+      "path": "/api/v1/presentation/practice-plan/{key}",
+      "methods": [
+        "PUT"
+      ],
+      "name": "progress_api_v1_presentation_practice_plan__key__put"
+    },
+    {
+      "path": "/api/v1/presentation/practice-plan/{key}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_plan_api_v1_presentation_practice_plan__key__delete"
+    },
+    {
+      "path": "/api/v1/presentation/session/{key}/analyze",
+      "methods": [
+        "POST"
+      ],
+      "name": "analyze_api_v1_presentation_session__key__analyze_post"
+    },
+    {
+      "path": "/api/v1/ai/hardware",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_hardware_api_v1_ai_hardware_get"
+    },
+    {
+      "path": "/api/v1/ai/providers",
+      "methods": [
+        "GET"
+      ],
+      "name": "providers_api_v1_ai_providers_get"
+    },
+    {
+      "path": "/api/v1/ai/models",
+      "methods": [
+        "GET"
+      ],
+      "name": "models_api_v1_ai_models_get"
+    },
+    {
+      "path": "/api/v1/ai/models/{key}/capabilities",
+      "methods": [
+        "GET"
+      ],
+      "name": "model_api_v1_ai_models__key__capabilities_get"
+    },
+    {
+      "path": "/api/v1/ai/settings",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_settings_api_v1_ai_settings_get"
+    },
+    {
+      "path": "/api/v1/ai/settings",
+      "methods": [
+        "PUT"
+      ],
+      "name": "put_settings_api_v1_ai_settings_put"
+    },
+    {
+      "path": "/api/v1/tryon/validate",
+      "methods": [
+        "POST"
+      ],
+      "name": "validate_api_v1_tryon_validate_post"
+    },
+    {
+      "path": "/api/v1/garments/upload",
+      "methods": [
+        "POST"
+      ],
+      "name": "upload_api_v1_garments_upload_post"
+    },
+    {
+      "path": "/api/v1/garments/preprocess",
+      "methods": [
+        "POST"
+      ],
+      "name": "preprocess_api_v1_garments_preprocess_post"
+    },
+    {
+      "path": "/api/v1/garments/{key}",
+      "methods": [
+        "GET"
+      ],
+      "name": "get_garment_api_v1_garments__key__get"
+    },
+    {
+      "path": "/api/v1/garments/{key}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_garment_api_v1_garments__key__delete"
+    },
+    {
+      "path": "/api/v1/tryon/generate",
+      "methods": [
+        "POST"
+      ],
+      "name": "generate_api_v1_tryon_generate_post"
+    },
+    {
+      "path": "/api/v1/tryon/jobs/{key}",
+      "methods": [
+        "GET"
+      ],
+      "name": "job_api_v1_tryon_jobs__key__get"
+    },
+    {
+      "path": "/api/v1/tryon/jobs/{key}",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "delete_api_v1_tryon_jobs__key__delete"
+    },
+    {
+      "path": "/api/v1/tryon/jobs/{key}/cancel",
+      "methods": [
+        "POST"
+      ],
+      "name": "cancel_api_v1_tryon_jobs__key__cancel_post"
+    },
+    {
+      "path": "/api/v1/tryon/jobs/{key}/result",
+      "methods": [
+        "GET"
+      ],
+      "name": "result_api_v1_tryon_jobs__key__result_get"
+    },
+    {
+      "path": "/api/v1/ai/session",
+      "methods": [
+        "DELETE"
+      ],
+      "name": "clear_session_api_v1_ai_session_delete"
+    },
+    {
+      "path": "/api/v1/clothing/{key}/size-chart",
+      "methods": [
+        "GET"
+      ],
+      "name": "size_chart_api_v1_clothing__key__size_chart_get"
+    }
+  ],
+  "models": [
+    {
+      "name": "face_landmarker.task",
+      "bytes": 3758596
+    },
+    {
+      "name": "hand_landmarker.task",
+      "bytes": 7819105
+    },
+    {
+      "name": "pose_landmarker_lite.task",
+      "bytes": 5777746
+    }
+  ],
+  "websockets": [
+    "/ws/tracking"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "stt": {
+    "text": true,
+    "browser": "browser capability and explicit consent required",
+    "whisper": false
+  },
+  "tts": {
+    "browser": "local voices preferred",
+    "local": false
+  },
+  "llm": {
+    "none": true,
+    "ollama": true,
+    "external": false
+  },
+  "wake_phrase": false,
+  "notice": "Browser speech recognition may send audio to its vendor unless on-device recognition is supported. No camera image is sent to assistant providers."
+}

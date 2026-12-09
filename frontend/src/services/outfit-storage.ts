@@ -7,7 +7,7 @@ function safeRecord(x:StoredLook){
   if(!x||typeof x.id!=='string'||x.id.length>100||typeof x.name!=='string'||x.name.length>120||!image(x.blob)||x.originalBlob&&!image(x.originalBlob)||!Number.isFinite(x.width)||!Number.isFinite(x.height)||x.width<1||x.height<1||x.width*x.height>4_000_000||!x.selection||!x.look||!Array.isArray(x.selection.overlays)||!Array.isArray(x.look.overlays)||x.selection.overlays.length>10||x.look.overlays.length>10)return false;
   if(x.selection.baseClothing&&![x.selection.baseClothing.asset_path,x.selection.baseClothing.thumbnail_path,x.selection.baseClothing.mask_path].every(asset))return false;
   if(x.selection.clothing&&![x.selection.clothing.asset_path,x.selection.clothing.thumbnail_path,x.selection.clothing.mask_path].every(asset))return false;
-  return x.selection.overlays.every((entry)=>entry.item&&entry.configuration&&asset(entry.item.asset_path)&&asset(entry.item.thumbnail_path));
+  return x.selection.overlays.every((entry)=>entry&&entry.item&&entry.configuration&&asset(entry.item.asset_path)&&asset(entry.item.thumbnail_path));
 }
 function database():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const request=indexedDB.open(DATABASE,1);request.onupgradeneeded=()=>request.result.createObjectStore('looks',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
 export async function persistLook(look:SavedLook){const db=await database();return new Promise<void>((resolve,reject)=>{const tx=db.transaction('looks','readwrite');const {url:_,originalUrl:__,...record}=look;void _;void __;tx.objectStore('looks').put({...record,persistent:true});tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});}

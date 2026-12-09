@@ -68,3 +68,16 @@ def test_catalogue_availability_and_recommendation(catalogue):
     assert 'personality' not in response.json().get('explanation','').lower()
     result=catalogue.post('/api/v1/outfits',json={'name':'Missing','configuration':{'clothing':{'clothing_id':999,'color':'Black','pattern':'Solid'},'overlays':[]},'storage_consent':True})
     assert result.status_code in [404,422]
+
+
+def test_saved_base_layer_availability_and_category(catalogue):
+    body={'name':'Layers','storage_consent':True,'configuration':{'base_clothing':{'clothing_id':999}}}
+    assert catalogue.post('/api/v1/outfits',json=body).status_code==404
+    body['configuration']['base_clothing']['clothing_id']=3
+    assert catalogue.post('/api/v1/outfits',json=body).status_code==422
+    body['configuration']['base_clothing']['clothing_id']=1
+    assert catalogue.post('/api/v1/outfits',json=body).status_code==422
+    body['configuration']['clothing']={'clothing_id':3}
+    response=catalogue.post('/api/v1/outfits',json=body)
+    assert response.status_code==201
+    assert response.json()['configuration']['base_clothing']['clothing_id']==1

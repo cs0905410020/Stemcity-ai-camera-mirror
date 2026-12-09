@@ -1,6 +1,5 @@
 import asyncio
-import hashlib
-import io
+import logging
 import secrets
 import shutil
 import tempfile
@@ -70,6 +69,8 @@ class InferenceJobManager:
         while True:
             key=await self.queue.get();job=self.jobs.get(key)
             if not job or job['status'] in TERMINAL:continue
+            if job['expiry']<time.monotonic():
+                self.expire(job);self.clear_directory(job);continue
             task=asyncio.create_task(self.execute(job));self.tasks[key]=task
             try:await task
             except asyncio.CancelledError:
@@ -98,7 +99,13 @@ class InferenceJobManager:
         except Exception as error:
             detail=getattr(error,'detail',None);job.update(status='failed',error=detail if isinstance(detail,dict) else {'code':'generation_failed','message':'Provider failed; check configuration, installed model and connectivity'})
         finally:
-            await asyncio.shield(engine.release());job['completed_at']=now();job['processing_duration']=round(time.monotonic()-started,3)
+            try:
+                await asyncio.shield(engine.release())
+            except Exception:
+                logging.getLogger(__name__).exception('Provider resource release failed')
+                success=False
+                job.update(status='failed',error={'code':'release_failed','message':'Provider cleanup failed; generation was discarded'})
+            job['completed_at']=now();job['processing_duration']=round(time.monotonic()-started,3)
             if job.get('expired'):job['status']='expired'
             if directory.exists():
                 for path in directory.iterdir():
