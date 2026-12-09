@@ -1,0 +1,179 @@
+{
+  "$defs": {
+    "Goal": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "enum": [
+            "gaze_percent",
+            "shoulder_aligned_percent",
+            "wpm",
+            "filler_per100",
+            "content_structure"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "minimum": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Minimum",
+          "type": "number"
+        },
+        "maximum": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Maximum",
+          "type": "number"
+        },
+        "weight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "metric",
+        "minimum",
+        "maximum",
+        "weight"
+      ],
+      "title": "Goal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "default": "Public Speaking",
+      "maxLength": 60,
+      "title": "Category",
+      "type": "string"
+    },
+    "exercise": {
+      "default": "Public speaking",
+      "enum": [
+        "Camera-facing gaze",
+        "Moving target",
+        "Focus point",
+        "Interview gaze",
+        "Public speaking",
+        "Custom duration"
+      ],
+      "title": "Exercise",
+      "type": "string"
+    },
+    "topic": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Topic",
+      "type": "string"
+    },
+    "duration": {
+      "default": 60,
+      "maximum": 3600,
+      "minimum": 10,
+      "title": "Duration",
+      "type": "integer"
+    },
+    "preparation": {
+      "default": 0,
+      "maximum": 300,
+      "minimum": 0,
+      "title": "Preparation",
+      "type": "integer"
+    },
+    "difficulty": {
+      "default": "standard",
+      "enum": [
+        "gentle",
+        "standard",
+        "challenging"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "coaching_mode": {
+      "default": "live",
+      "enum": [
+        "live",
+        "silent",
+        "guided"
+      ],
+      "title": "Coaching Mode",
+      "type": "string"
+    },
+    "language": {
+      "default": "en",
+      "enum": [
+        "en",
+        "hi",
+        "auto"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "gaze": {
+      "default": true,
+      "title": "Gaze",
+      "type": "boolean"
+    },
+    "posture": {
+      "default": true,
+      "title": "Posture",
+      "type": "boolean"
+    },
+    "gestures": {
+      "default": false,
+      "title": "Gestures",
+      "type": "boolean"
+    },
+    "hands": {
+      "default": false,
+      "title": "Hands",
+      "type": "boolean"
+    },
+    "speech": {
+      "default": false,
+      "title": "Speech",
+      "type": "boolean"
+    },
+    "scoring": {
+      "default": false,
+      "title": "Scoring",
+      "type": "boolean"
+    },
+    "history": {
+      "default": false,
+      "title": "History",
+      "type": "boolean"
+    },
+    "transcripts": {
+      "default": false,
+      "title": "Transcripts",
+      "type": "boolean"
+    },
+    "audio_guidance": {
+      "default": false,
+      "title": "Audio Guidance",
+      "type": "boolean"
+    },
+    "goals": {
+      "items": {
+        "$ref": "#/$defs/Goal"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "title": "Goals",
+      "type": "array"
+    }
+  },
+  "title": "PracticeSettings",
+  "type": "object"
+}

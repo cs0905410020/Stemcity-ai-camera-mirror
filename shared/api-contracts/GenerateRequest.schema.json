@@ -1,0 +1,99 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "image": {
+      "maxLength": 8000000,
+      "minLength": 30,
+      "title": "Image",
+      "type": "string"
+    },
+    "provider": {
+      "default": "local",
+      "enum": [
+        "local",
+        "remote",
+        "fashn"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "clothing_id": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clothing Id"
+    },
+    "garment_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{32}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Garment Id"
+    },
+    "category": {
+      "default": "shirt",
+      "enum": [
+        "shirt",
+        "t-shirt",
+        "blazer",
+        "jacket",
+        "sweater",
+        "hoodie",
+        "kurta",
+        "tops"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "quality": {
+      "default": "balanced",
+      "enum": [
+        "fast",
+        "balanced",
+        "high"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "seed": {
+      "default": 42,
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "consent_local_image": {
+      "default": false,
+      "title": "Consent Local Image",
+      "type": "boolean"
+    },
+    "consent_remote": {
+      "default": false,
+      "title": "Consent Remote",
+      "type": "boolean"
+    },
+    "override_warnings": {
+      "default": false,
+      "title": "Override Warnings",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "title": "GenerateRequest",
+  "type": "object"
+}

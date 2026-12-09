@@ -1,6 +1,24 @@
 # AURA — AI Smart Mirror
 
-A Next.js/TypeScript camera mirror with a local FastAPI + CPU MediaPipe tracking backend. **Phases 1–7** include a database-backed 2D wardrobe, grooming/accessories, local snapshots and comparison, multilingual commands, optional speech/LLM adapters and a presentation practice coach. The mirror uses explicit camera start/stop, real face/pose inference over WebSocket, letterboxed landmark projection, model/connection status, fullscreen and portrait layout. Phase 7 software validation and a controlled live-camera session passed; microphone, accuracy and target-hardware acceptance remain open. Phase 8 has not started.
+A Next.js/TypeScript camera mirror with a local FastAPI + CPU MediaPipe tracking backend. **Phases 1–7** include a database-backed 2D wardrobe, grooming/accessories, local snapshots and comparison, multilingual commands, optional speech/LLM adapters and a presentation practice coach. The mirror uses explicit camera start/stop, real face/pose inference over WebSocket, letterboxed landmark projection, model/connection status, fullscreen and portrait layout. Phase 7 software validation and a controlled live-camera session passed; microphone, accuracy and target-hardware acceptance remain open. Phase 8 is partially implemented; see its current status below.
+
+## Phase 8 — partial implementation
+
+**Live remains the default. Photorealistic generation is disabled until a compatible provider is deployed and validated.** The supplied `stemcity.ai` domain is the public website, not a deployed inference worker; no images were sent to it. Phase 9 has not started.
+
+The wardrobe offers **Live / Enhanced / AI Realistic**. Enhanced adds body-aware mesh deformation, optional garment-only brightness adaptation and selectable existing person-mask/forearm occlusion. A shirt/T-shirt base can be retained under a blazer/jacket and captured/restored. XS–XXL/style-fit presets change illustration scale only; physical sizing requires real measurements and a manufacturer chart.
+
+Added hardware/license reports, validated temporary garment uploads, crop/rotation/GrabCut foreground processing, private bounded jobs, cancellation/timeouts/expiry, image consent, AI comparison/gallery plumbing and multilingual commands. Examples: **Show realistic preview**, **Cancel generation**, **Return to live mirror**, **realistic preview dikhao**, **जनरेशन रद्द करो**. Uploaded garments feed available AI still providers; they are not automatically added to the live catalogue.
+
+Upgrade from `backend` with `.\.venv\Scripts\python.exe -m alembic upgrade head`. Migration **0006** adds manufacturer size charts without fabricated measurements. Existing run commands below remain valid, with Next.js on **4091**. No advanced package is needed for Live/Enhanced.
+
+Optional dependencies are isolated in `requirements-ai-fashn.txt`; **do not install them into the web backend venv**. The FASHN 1.5 adapter uses a separate cancellable process and offline-provisioned weights. Top-level code/weights are Apache-2.0, but its bundled parser inherits SegFormer's non-commercial restriction; commercial use of that complete local/self-hosted pipeline is blocked. Remote-worker and FASHN API adapters need configuration and explicit image consent. No remote/paid inference was performed.
+
+Actual hardware: i9-10980XE, 18 cores / 36 threads, 31.8 GB RAM, Quadro P600 with **2 GB VRAM**. Separate AI runtime/weights are absent; available memory was below the local application guard. Preprocessing plus pixel quality checks measured **72.98 ms median / 82.48 ms p95**, not AI inference or live FPS.
+
+Checks: **147 frontend / 69 backend tests**, TypeScript, lint, production build, migrations, dependencies and native tracking WebSocket smoke passed. Browser mode/hardware/unavailable-provider UI worked; browser upload automation timed out, while API upload/preprocessing tests passed. No real photorealistic output, GPU inference benchmark or new webcam alignment validation is claimed. Semantic body-part parsing, AI grooming, 3D eyewear, calibrated measurement and temporal photorealistic video remain unavailable.
+
+See [Phase 8 CPU/GPU/remote setup, licenses, privacy, API/file inventory, benchmarks and remaining acceptance](docs/phase8.md). Phase 8 is **not fully accepted**; Phase 9 is not ready.
 
 ## Prerequisites
 
@@ -237,4 +255,4 @@ Voice/text examples: **Start eye contact practice**, **Start five-minute present
 
 **Phase 7 validation:** 129 frontend tests and 50 backend tests passed, plus strict TypeScript, lint, production build, migrations and dependency checks. Native MediaPipe WebSocket inference with optional hands returned ready models and honest no-detection results on a blank frame. In physical Chrome, calibration accepted 120 valid samples and a real 30-second session completed with 226 visual observations, 71% valid gaze coverage and 96.2% estimated camera-facing share of valid gaze time. Scoring was disabled. This verifies the workflow, not accuracy against ground truth. Physical microphone, recording/playback, export completion, deliberate gaze-direction accuracy and long-duration mirror-display checks remain open.
 
-The 20-frame blank-image CPU benchmark measured **31.7 ms median / 36.7 ms p95**, ~207 MB RSS; with optional hands, **42.3 / 66.5 ms**, ~271 MB. These exclude camera/render/network latency and are not live webcam FPS. See [Phase 7 implementation, file inventory, APIs, database changes, providers, measurements and manual acceptance checklist](docs/phase7.md) for full results, privacy settings, troubleshooting and limitations. Phase 8 has not begun.
+The 20-frame blank-image CPU benchmark measured **31.7 ms median / 36.7 ms p95**, ~207 MB RSS; with optional hands, **42.3 / 66.5 ms**, ~271 MB. These exclude camera/render/network latency and are not live webcam FPS. See [Phase 7 implementation, file inventory, APIs, database changes, providers, measurements and manual acceptance checklist](docs/phase7.md) for full results, privacy settings, troubleshooting and limitations. This is the historical Phase 7 report; current Phase 8 status is above.

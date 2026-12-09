@@ -1,0 +1,60 @@
+{
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu_architecture": "AMD64",
+    "cpu_name": "Intel64 Family 6 Model 85 Stepping 7, GenuineIntel",
+    "physical_cores": 18,
+    "logical_cores": 36,
+    "ram_total_mb": 32559,
+    "ram_available_mb": 8115,
+    "gpus": [
+      {
+        "manufacturer": "NVIDIA",
+        "name": "Quadro P600",
+        "vram_total_mb": 2048,
+        "vram_free_mb": 470,
+        "compute_capability": "6.1",
+        "bf16_hardware": false
+      }
+    ],
+    "torch_installed_in_web_environment": false,
+    "cuda_runtime_available": null,
+    "pytorch_devices": null,
+    "onnxruntime_installed": false,
+    "supported_model_devices": [
+      "cpu",
+      "cuda"
+    ],
+    "unsupported_model_devices": [
+      "directml",
+      "mps",
+      "onnxruntime"
+    ],
+    "precision_note": "FASHN uses BF16 on supported CUDA hardware, otherwise FP32. No blanket FP16/quantization support.",
+    "recommended_mode": "live",
+    "experimental_video_available": false,
+    "errors": [],
+    "measured_at": 1796748515.6420279
+  },
+  "provider": {
+    "available": false,
+    "reason": "Local AI is disabled; install the isolated optional environment and enable it explicitly",
+    "device": "cpu",
+    "runtime_verified": false
+  },
+  "preprocessing": {
+    "source": "repository-owned sample shirt art, 20 iterations",
+    "median_ms": 72.98,
+    "p95_ms": 82.48
+  },
+  "person_mask_refinement": {
+    "source": "constant synthetic probability mask; not inference",
+    "median_ms": 1.73
+  },
+  "rss_mb": 77.34,
+  "ai_model_initialization_ms": null,
+  "ai_inference_ms": null,
+  "ai_output_quality": "not evaluated; model unavailable",
+  "camera_fps_during_generation": null,
+  "gpu_inference_benchmark": null
+}

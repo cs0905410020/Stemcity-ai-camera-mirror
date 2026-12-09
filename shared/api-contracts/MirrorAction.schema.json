@@ -1,0 +1,375 @@
+{
+  "$defs": {
+    "Parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "shirt",
+                "t-shirt",
+                "blazer",
+                "jacket"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "pattern": "^[a-zA-Z #0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "enum": [
+                "Solid",
+                "Stripes",
+                "Checks",
+                "Dotted",
+                "Printed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "next",
+                "previous"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "enum": [
+                "clothing",
+                "hair",
+                "beard",
+                "moustache",
+                "eyewear",
+                "accessories",
+                "headwear",
+                "earrings",
+                "necklace",
+                "tie",
+                "bowtie",
+                "hairband"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slot"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "maximum": 1.4,
+              "minimum": 0.7,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "reset": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reset"
+        },
+        "darker": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Darker"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "mirror",
+                "tryon",
+                "grooming",
+                "eyewear",
+                "compare",
+                "side",
+                "grid",
+                "slider",
+                "live"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "swap": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Swap"
+        },
+        "favorites": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Favorites"
+        },
+        "occasion": {
+          "anyOf": [
+            {
+              "enum": [
+                "Casual",
+                "Office",
+                "Business meeting",
+                "Interview",
+                "Presentation",
+                "Party",
+                "Wedding",
+                "Formal event",
+                "Everyday wear"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occasion"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "alternate": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternate"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "enum": [
+                "stop",
+                "mute",
+                "repeat",
+                "end",
+                "clear",
+                "start",
+                "pause",
+                "resume",
+                "report",
+                "pace",
+                "fillers",
+                "history",
+                "plan",
+                "next",
+                "question",
+                "open",
+                "scroll",
+                "slower",
+                "faster",
+                "generate",
+                "regenerate",
+                "cancel",
+                "download",
+                "original",
+                "live",
+                "enhanced",
+                "compare"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation"
+        },
+        "practice": {
+          "anyOf": [
+            {
+              "enum": [
+                "gaze",
+                "presentation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Practice"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "maximum": 3600,
+              "minimum": 10,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric"
+        }
+      },
+      "title": "Parameters",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "intent": {
+      "title": "Intent",
+      "type": "string"
+    },
+    "parameters": {
+      "$ref": "#/$defs/Parameters"
+    }
+  },
+  "required": [
+    "intent"
+  ],
+  "title": "MirrorAction",
+  "type": "object"
+}

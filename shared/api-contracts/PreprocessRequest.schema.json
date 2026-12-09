@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "garment_id": {
+      "pattern": "^[a-f0-9]{32}$",
+      "title": "Garment Id",
+      "type": "string"
+    },
+    "remove_background": {
+      "default": false,
+      "title": "Remove Background",
+      "type": "boolean"
+    },
+    "rotation": {
+      "default": 0,
+      "enum": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "title": "Rotation",
+      "type": "integer"
+    },
+    "crop": {
+      "anyOf": [
+        {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Crop"
+    }
+  },
+  "required": [
+    "garment_id"
+  ],
+  "title": "PreprocessRequest",
+  "type": "object"
+}

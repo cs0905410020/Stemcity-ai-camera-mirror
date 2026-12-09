@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "session_id": {
+      "maxLength": 64,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "question_index": {
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Question Index",
+      "type": "integer"
+    },
+    "text": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Text",
+      "type": "string"
+    },
+    "duration": {
+      "maximum": 3600,
+      "minimum": 0,
+      "title": "Duration",
+      "type": "number"
+    },
+    "skipped": {
+      "default": false,
+      "title": "Skipped",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "session_id",
+    "question_index",
+    "duration"
+  ],
+  "title": "InterviewAnswer",
+  "type": "object"
+}

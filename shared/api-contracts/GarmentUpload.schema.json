@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "image": {
+      "maxLength": 8000000,
+      "minLength": 30,
+      "title": "Image",
+      "type": "string"
+    },
+    "name": {
+      "default": "Uploaded garment",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "category": {
+      "default": "shirt",
+      "enum": [
+        "shirt",
+        "t-shirt",
+        "blazer",
+        "jacket",
+        "sweater",
+        "hoodie",
+        "kurta",
+        "tops"
+      ],
+      "title": "Category",
+      "type": "string"
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "title": "GarmentUpload",
+  "type": "object"
+}

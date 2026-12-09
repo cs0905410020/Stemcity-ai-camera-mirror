@@ -2,6 +2,14 @@
 
 # Architecture and implementation scope
 
+## Phase 8 optional inference boundary
+
+The default camera, MediaPipe worker and source-coordinate overlay pipeline remain intact. Enhanced rendering adds a triangular body mesh and bounded garment-only brightness filter; person masks are refined from existing inference. Base/outer clothing configuration is reused by live/saved render sources and capture/restoration.
+
+AI still inference uses separate provider adapters and cancellable processes, a bounded queue, private session tokens and temporary assets. Torch/ONNX dependencies are isolated from the web venv. Input files are removed before completion is exposed; results expire. Remote providers require session and generation image consent. No continuous frame stream goes to diffusion models.
+
+Migration 0006 adds manufacturer size charts. Jobs/results/settings remain ephemeral. The model registry tracks source and dependency licenses; the bundled FASHN parser blocks commercial local/self-hosted use. Phase 8 remains partial without genuine model inference or a deployed worker. See [Phase 8 details](phase8.md).
+
 ## Phase 7 presentation extension
 
 Coaching geometry is computed from the existing face/pose worker and returned in the existing timestamped tracking envelope. Optional hands load lazily on request. Browser calibration, fresh-result aggregation and bounded trend buffers feed a separate REST session/report API; speech/provider work never runs on the tracking worker. The shared microphone lease prevents overlapping browser/local capture. Optional Whisper consumes bounded chunks of the local audio stream, while browser recognition owns the microphone exclusively.

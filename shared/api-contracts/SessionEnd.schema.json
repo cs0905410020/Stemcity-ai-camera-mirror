@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "Metric": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": -10000,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "default": "",
+          "maxLength": 30,
+          "title": "Unit",
+          "type": "string"
+        },
+        "valid_seconds": {
+          "default": 0,
+          "maximum": 3600,
+          "minimum": 0,
+          "title": "Valid Seconds",
+          "type": "number"
+        },
+        "samples": {
+          "default": 0,
+          "maximum": 250000,
+          "minimum": 0,
+          "title": "Samples",
+          "type": "integer"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "source": {
+          "default": "unavailable",
+          "maxLength": 120,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "title": "Metric",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "interview_id": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Interview Id"
+    },
+    "actual_duration": {
+      "maximum": 3600,
+      "minimum": 0,
+      "title": "Actual Duration",
+      "type": "number"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Metric"
+      },
+      "maxProperties": 64,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "directions": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "maxProperties": 6,
+      "title": "Directions",
+      "type": "object"
+    },
+    "transcript": {
+      "anyOf": [
+        {
+          "maxLength": 16000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transcript"
+    },
+    "transcript_reviewed": {
+      "default": false,
+      "title": "Transcript Reviewed",
+      "type": "boolean"
+    },
+    "trends": {
+      "items": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": "object"
+      },
+      "maxItems": 120,
+      "title": "Trends",
+      "type": "array"
+    }
+  },
+  "required": [
+    "actual_duration"
+  ],
+  "title": "SessionEnd",
+  "type": "object"
+}

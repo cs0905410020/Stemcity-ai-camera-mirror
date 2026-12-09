@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "default": "General HR",
+      "enum": [
+        "General HR",
+        "Technical",
+        "Management",
+        "Sales",
+        "Teacher",
+        "Student",
+        "Leadership",
+        "Custom role"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "role": {
+      "default": "",
+      "maxLength": 120,
+      "title": "Role",
+      "type": "string"
+    },
+    "experience": {
+      "default": "",
+      "maxLength": 120,
+      "title": "Experience",
+      "type": "string"
+    },
+    "industry": {
+      "default": "",
+      "maxLength": 120,
+      "title": "Industry",
+      "type": "string"
+    },
+    "difficulty": {
+      "default": "standard",
+      "enum": [
+        "gentle",
+        "standard",
+        "challenging"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "questions": {
+      "default": 3,
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Questions",
+      "type": "integer"
+    },
+    "use_llm": {
+      "default": false,
+      "title": "Use Llm",
+      "type": "boolean"
+    },
+    "allow_external": {
+      "default": false,
+      "title": "Allow External",
+      "type": "boolean"
+    }
+  },
+  "title": "InterviewStart",
+  "type": "object"
+}

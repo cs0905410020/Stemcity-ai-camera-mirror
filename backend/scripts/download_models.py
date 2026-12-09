@@ -1,5 +1,6 @@
 """Explicit one-time model download from Google's official model bucket."""
 import hashlib
+import argparse
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -12,7 +13,10 @@ MODELS = {
 def main():
     destination = Path(__file__).resolve().parents[1] / "models"
     destination.mkdir(exist_ok=True)
-    for name, url in MODELS.items():
+    parser=argparse.ArgumentParser();parser.add_argument('--hands',action='store_true',help='Also install the optional CPU hand model');args=parser.parse_args()
+    selected=dict(MODELS)
+    if args.hands:selected['hand_landmarker.task']='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'
+    for name, url in selected.items():
         target = destination / name
         if target.is_file():
             print(f"Already installed: {target}")

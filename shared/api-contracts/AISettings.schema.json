@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "default": "local",
+      "enum": [
+        "local",
+        "remote",
+        "fashn"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "local_only": {
+      "default": true,
+      "title": "Local Only",
+      "type": "boolean"
+    },
+    "remote_consent": {
+      "default": false,
+      "title": "Remote Consent",
+      "type": "boolean"
+    },
+    "quality": {
+      "default": "balanced",
+      "enum": [
+        "fast",
+        "balanced",
+        "high"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "seed": {
+      "default": 42,
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "retention_seconds": {
+      "default": 600,
+      "maximum": 1800,
+      "minimum": 60,
+      "title": "Retention Seconds",
+      "type": "integer"
+    }
+  },
+  "title": "AISettings",
+  "type": "object"
+}

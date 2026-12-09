@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "metric": {
+      "enum": [
+        "gaze_percent",
+        "shoulder_aligned_percent",
+        "wpm",
+        "filler_per100",
+        "content_structure"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "minimum": {
+      "maximum": 1000,
+      "minimum": 0,
+      "title": "Minimum",
+      "type": "number"
+    },
+    "maximum": {
+      "maximum": 1000,
+      "minimum": 0,
+      "title": "Maximum",
+      "type": "number"
+    },
+    "weight": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Weight",
+      "type": "number"
+    },
+    "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "metric",
+    "minimum",
+    "maximum",
+    "weight"
+  ],
+  "title": "Goal",
+  "type": "object"
+}

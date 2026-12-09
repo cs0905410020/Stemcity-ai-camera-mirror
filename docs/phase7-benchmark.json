@@ -1,0 +1,17 @@
+{
+  "source": "actual-native-inference-blank-frames",
+  "frames": 20,
+  "coaching_enabled": true,
+  "hands_enabled": false,
+  "camera_fps": null,
+  "live_tracking_fps": null,
+  "human_alignment": "not validated; no camera exposed to test browser",
+  "cold_inference_ms": 1149.5,
+  "warm_median_ms": 31.7,
+  "warm_p95_ms": 36.7,
+  "blank_inference_throughput_fps": 33.05497564370216,
+  "benchmark_process_cpu_percent": 99.4926238024531,
+  "benchmark_process_rss_mb": 207.44140625,
+  "measured_at": "2026-12-08T15:10:57Z",
+  "note": "Isolated benchmark process, 640x360 blank JPEG; excludes browser rendering/network and is not a live-person performance result."
+}

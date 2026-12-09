@@ -12,3 +12,5 @@ frontend/coverage/
 frontend/node_modules/
 *.tsbuildinfo
 /.idea
+.runtime/
+.venv-ai/

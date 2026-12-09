@@ -1,5 +1,11 @@
 # v1 protocol
 
+## Phase 8 additions
+
+Generated `AISettings`, `GenerateRequest`, `GarmentUpload`, `PreprocessRequest` and `JobView` schemas cover private still-image jobs, temporary garments and image consent. `X-Mirror-Session` is required for job/upload/settings/result routes. Tokens/internal paths are omitted from responses. Progress stays null without provider measurements. The shared `ai_tryon` registry allowlists generate/regenerate/cancel/download/original/live/enhanced/compare with multilingual aliases.
+
+Look configuration adds optional `base_clothing` for compatible base/outer garments. Browser snapshots may carry `generation` metadata for AI mode/model/provider/time and restorable status. Images remain temporary unless explicitly saved through the existing consented gallery. No photorealistic video protocol is exposed. See [Phase 8 API and restrictions](../../docs/phase8.md).
+
 REST: `GET /api/v1/health`, `GET /api/v1/system/status`, `GET /api/v1/settings`, `PUT /api/v1/settings`. OpenAPI and all Pydantic schemas are exposed at `/openapi.json` and `/docs`. Settings: `{show_face: boolean, show_pose: boolean, tracking_fps: integer 1..30}`. Other requested endpoints belong to later phases and return 404 until implemented.
 
 WebSocket: `/ws/tracking`. Browser Origin is required and must match configured allowed origins exactly. Client sends JSON:

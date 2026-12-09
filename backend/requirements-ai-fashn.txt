@@ -1,0 +1,4 @@
+# Optional isolated evaluation environment ONLY. Do not install into backend/.venv.
+# Bundled FASHN human parser inherits SegFormer's non-commercial evaluation license.
+# Pin resolved from official main on 2026-12-08; check all dependency licenses.
+fashn-vton @ git+https://github.com/fashn-AI/fashn-vton-1.5.git@194a30deb69ebf9acc445a13a8695a0d85aa16ea

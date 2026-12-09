@@ -1,0 +1,35 @@
+import { it, expect, vi, beforeEach } from 'vitest';
+import { useTryOnStore } from '@/stores/tryon';
+import { currentLook, applyLook } from './look-configuration';
+import type { ClothingItem } from '@/types/clothing';
+vi.mock('./api', () => ({ api: vi.fn() }));
+import { api } from './api';
+const base = { id: 1, name: 'Shirt', category: 'shirt', colors: ['Blue'], patterns: ['Solid'] } as ClothingItem;
+const outer = { id: 2, name: 'Jacket', category: 'jacket', colors: ['Black'], patterns: ['Solid'] } as ClothingItem;
+beforeEach(() => { useTryOnStore.setState({ baseLayer: null, selected: null, configuration: null }); vi.mocked(api).mockReset(); });
+it('captures independent base/outer colors and restores both through catalogue validation', async () => {
+    const s = useTryOnStore.getState();
+    s.select(base);
+    s.pinBaseLayer();
+    s.select(outer);
+    const captured = currentLook();
+    expect(captured.look.base_clothing?.color).toBe('Blue');
+    expect(captured.look.clothing?.color).toBe('Black');
+    expect(captured.selection.baseClothing?.id).toBe(1);
+    s.select(null);
+    expect(useTryOnStore.getState().baseLayer).toBeNull();
+    vi.mocked(api).mockImplementation(async (_path, init) => { const configuration = JSON.parse(String(init?.body)); return { item: configuration.clothing_id === 1 ? base : outer, configuration }; });
+    await applyLook(captured.look);
+    expect(useTryOnStore.getState().baseLayer?.item.id).toBe(1);
+    expect(useTryOnStore.getState().selected?.id).toBe(2);
+});
+it('rejects incompatible layers and excludes a pin until an outer item is selected', () => {
+    const s = useTryOnStore.getState();
+    s.select(outer);
+    expect(() => s.pinBaseLayer()).toThrow();
+    s.select(base);
+    s.pinBaseLayer();
+    expect(currentLook().look.base_clothing).toBeUndefined();
+    s.select({ ...base, id: 3 });
+    expect(useTryOnStore.getState().baseLayer).toBeNull();
+});
